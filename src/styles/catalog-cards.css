@@ -142,4 +142,32 @@
   .catalog-card[data-brand='skills-updater'] .catalog-card-link::after {
     content: '→' / '';
   }
+
+  .catalog-card[data-brand='wasmdroid'] {
+    --card-accent: #266b52;
+  }
+  .catalog-card[data-brand='termux-baby'] {
+    --card-accent: #2a445c;
+  }
+  .catalog-card[data-brand='idea-horihori'] {
+    --card-accent: #9e622a;
+  }
+  .catalog-card[data-brand='yohaku-ui-design-skill'] {
+    --card-accent: #52565e;
+  }
+  .catalog-card[data-brand='pleasant-motion-skill'] {
+    --card-accent: #764898;
+  }
+  .catalog-card[data-brand='agent-friendly-app-design-skill'] {
+    --card-accent: #266680;
+  }
+  .catalog-card[data-brand='flowing-light-design-skill'] {
+    --card-accent: #944470;
+  }
+  .catalog-card[data-brand='android-new-app-setup-skill'] {
+    --card-accent: #34724e;
+  }
+  .catalog-card[data-brand='external-reason-motivation-review-skill'] {
+    --card-accent: #86562e;
+  }
 }

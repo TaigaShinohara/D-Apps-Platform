@@ -148,9 +148,52 @@ export const projects: readonly ProjectEntry[] = [
       en: 'Open it once before leaving and you know how today differs from yesterday, whether you need an umbrella or sunscreen, and what to wear. The screen always shows just four things: one conclusion line, clothing, umbrella, and sunscreen.',
     },
     platform: 'Android',
+    repository: 'tenki-no-kotae',
     summary: {
       ja: '数値ではなく「結局どうしたらいいか」だけを出す天気アプリ。昨日との違い・傘・服装が玄関で決まる。',
       en: 'A weather app that shows not numbers, but what to do: how today differs from yesterday, umbrella, and clothing — decided at the door.',
+    },
+  },
+  {
+    id: 'wasmdroid',
+    name: 'WasmDroid',
+    detail: {
+      ja: 'WebAssemblyにコンパイルされた本物のLinuxカーネル上で、Android 17（LineageOS 24）をブラウザのタブ内だけで動かします。インストールもクラウド端末も不要で、ページを開いてAPKをドロップするだけで実行できます。',
+      en: 'Runs Android 17 (LineageOS 24) entirely inside a browser tab on a real Linux kernel compiled to WebAssembly. No install and no cloud phone — open the page, drop in an APK, and run it.',
+    },
+    platform: 'Web',
+    repository: 'wasmdroid',
+    summary: {
+      ja: 'ブラウザのタブ内だけでAndroid 17を動かすWebAssembly環境。APKをドロップしてすぐ実行。',
+      en: 'Android 17 running entirely in a browser tab via WebAssembly — drop in an APK and run.',
+    },
+  },
+  {
+    id: 'termux-baby',
+    name: 'Termux Baby',
+    detail: {
+      ja: '認知負荷を抑えたイージーモードのUX/UIを備えた、初心者向けのTermuxフォークです。コマンドラインに不慣れでも迷わず使い始められます。',
+      en: 'A beginner-friendly fork of Termux with a low-cognitive-load Easy Mode UX/UI, designed so newcomers can get started without friction.',
+    },
+    platform: 'Android',
+    repository: 'termux-baby',
+    summary: {
+      ja: '認知負荷を抑えたイージーモード付きの、初心者向けTermuxフォーク。',
+      en: 'Beginner-friendly fork of Termux with a low-cognitive-load Easy Mode UX/UI.',
+    },
+  },
+  {
+    id: 'idea-horihori',
+    name: 'アイデアホリホリ',
+    detail: {
+      ja: '思いついたアイデアを1行メモでストックし、AIからの質問に答えながら企画メモへ育てていくアプリです。対応端末ではオンデバイスAI（Gemini Nano / Apple Intelligence）を優先し、端末内だけでも使えます。',
+      en: 'Save one-line ideas and grow them into structured project briefs by answering AI-guided questions. Prefers on-device AI (Gemini Nano / Apple Intelligence) on supported devices and works offline for templates and notes.',
+    },
+    platform: 'Android / iOS',
+    repository: 'idea-horihori',
+    summary: {
+      ja: 'アイデアを1行ストックして、AIの質問に答えながら企画メモに育てるアプリ。',
+      en: 'Stock one-line ideas and grow them into project notes by answering AI questions.',
     },
   },
   {
@@ -285,6 +328,7 @@ export const projects: readonly ProjectEntry[] = [
       en: 'An Android app for scanning a series of QR codes in one session.',
     },
     platform: 'Android',
+    repository: 'qr-ikkiyomi',
     summary: {
       ja: '複数のQRコードを続けて読み取るためのアプリ。',
       en: 'Scan several QR codes in a row.',
@@ -460,6 +504,78 @@ export const skills: readonly SkillEntry[] = [
     detail: {
       ja: 'スキルを使い始めるときや、新しい版にそろえたいときに使うツールです。対応する環境や実行コマンドはGitHubのREADMEから確認できます。',
       en: 'Use it to get started with the collection or bring installed skills up to date. The GitHub README lists the supported environments and the commands to run.',
+    },
+  },
+  {
+    name: 'Yohaku UI Design',
+    repository: 'yohaku-ui-design-skill',
+    summary: {
+      ja: '余白を軸に、温かなグレーの地と白の面、点としての色で構成する引き算のUIデザインスキル。',
+      en: 'A subtractive UI design skill built on whitespace, warm gray ground, a single white surface, and color used only as dots.',
+    },
+    detail: {
+      ja: '要素を増やすのではなく削ることで、静かで柔らかなUIを設計します。背景・面・アクセントの役割を厳密に分け、視線が迷わない画面を作ります。',
+      en: 'Design quiet, soft interfaces by removing unnecessary elements. Strictly separate ground, surface, and dot accents so every screen stays calm and clear.',
+    },
+  },
+  {
+    name: 'Pleasant Motion',
+    repository: 'pleasant-motion-skill',
+    summary: {
+      ja: '意味のある動きとスプリング設計で、触っていて心地よいアニメーションを作るスキル。',
+      en: 'An AI-agent skill for meaningful animations with spring recipes, morph rules, motion tokens, and quality checks.',
+    },
+    detail: {
+      ja: '装飾ではなく操作の理解を助ける動きを優先し、閉形式のスプリング設定、モーフルール、モーショントークン、品質ゲートを組み合わせて実装します。',
+      en: 'Put meaningful motion first and use closed-form spring recipes, morph rules, motion tokens, and a quality gate to build animations that feel natural.',
+    },
+  },
+  {
+    name: 'Agent-Friendly App Design',
+    repository: 'agent-friendly-app-design-skill',
+    summary: {
+      ja: 'AIエージェントがGUIなしで操作・検証できるアプリ（CLI・JSON・MCP）を設計するスキル。',
+      en: 'A skill for designing apps that agents can operate and verify without a GUI via CLI, JSON, stable IDs, dry-run, and MCP.',
+    },
+    detail: {
+      ja: '安定したID、構造化JSON出力、dry-run、verifyコマンド、さらにその上に載せるMCPレイヤーまで含めて、エージェントが安全に扱えるアプリ構造を設計します。',
+      en: 'Design apps with stable IDs, structured JSON output, dry-run and verify commands, and an MCP layer so agents can operate and test them reliably.',
+    },
+  },
+  {
+    name: 'Flowing Light Design',
+    repository: 'flowing-light-design-skill',
+    summary: {
+      ja: '発光グラデーションでAIの状態を伝えるデザイン言語を、アプリ全体へ適用するスキル。',
+      en: 'A skill for applying a luminous gradient design language that communicates AI state across an entire app.',
+    },
+    detail: {
+      ja: 'AIの待機・思考・応答といった状態を、柔らかな光のグラデーションと動きで表現し、アプリ全体の視覚表現に統一感を持たせます。',
+      en: 'Express AI states such as idle, thinking, and responding with soft luminous gradients and motion for a cohesive app-wide visual language.',
+    },
+  },
+  {
+    name: 'Android New App Setup',
+    repository: 'android-new-app-setup-skill',
+    summary: {
+      ja: '新規Androidアプリの初期セットアップ（署名鍵・GitHub・初回ビルド・確認）を進めるスキル。',
+      en: 'A skill for initial setup of a new Android app, covering signing keys, repository setup, first build, and final checks.',
+    },
+    detail: {
+      ja: '専用署名鍵の管理、リポジトリ作成、初回ビルド、最終チェックまで、新しいAndroidアプリを立ち上げる際の初期工程を抜け漏れなく進めます。',
+      en: 'Walk through dedicated signing key setup, repository creation, first build, and final verification without missing steps when starting a new Android app.',
+    },
+  },
+  {
+    name: 'External Reason Motivation Review',
+    repository: 'external-reason-motivation-review-skill',
+    summary: {
+      ja: '「外の理由」でアプリを開くモチベーション維持ができているかを審査するスキル。',
+      en: 'A skill that reviews whether an app gives people external reasons to keep returning and using it.',
+    },
+    detail: {
+      ja: 'アプリ内の通知や連続記録に頼るのではなく、日常の出来事や外部のきっかけから自然にアプリを開きたくなる設計になっているかを点検します。',
+      en: 'Evaluate whether the product naturally connects to real-world triggers and external reasons to open the app, rather than relying only on internal streaks or reminders.',
     },
   },
 ];
