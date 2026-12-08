@@ -326,6 +326,11 @@ test('the homepage distinguishes development projects and public skills from app
       'tiger-screen-shot',
       'omamori_pet',
       'kagecam',
+      'tenki-no-kotae',
+      'wasmdroid',
+      'termux-baby',
+      'idea-horihori',
+      'qr-ikkiyomi',
     ]) {
       await expect(
         projects.locator(`a[href="${github}${repo}"]`),
@@ -348,6 +353,12 @@ test('the homepage distinguishes development projects and public skills from app
       'Minimal Information Design',
       'Material Design 3 UI',
       'Skills Updater',
+      'Yohaku UI Design',
+      'Pleasant Motion',
+      'Agent-Friendly App Design',
+      'Flowing Light Design',
+      'Android New App Setup',
+      'External Reason Motivation Review',
     ]);
     for (const skill of showcasedSkills) {
       const route = `/${lang}/skills/${skill.repository}/`;
