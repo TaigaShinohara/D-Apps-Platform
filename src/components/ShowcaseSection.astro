@@ -16,6 +16,15 @@ interface Props {
 
 const { id, title, items, lang } = Astro.props;
 const ja = lang === 'ja';
+// 提供終了・開発休止中（status を持つプロジェクト）は現役の後ろに回す。
+const orderedItems =
+  id === 'projects'
+    ? [...items].sort(
+        (a, b) =>
+          Number('status' in a && a.status !== undefined) -
+          Number('status' in b && b.status !== undefined),
+      )
+    : items;
 ---
 
 <section id={id} class="showcase wrap" aria-labelledby={`${id}-heading`}>
@@ -23,11 +32,16 @@ const ja = lang === 'ja';
     <h2 id={`${id}-heading`}>{title}</h2>
   </div>
   <div class:list={['app-grid', { 'skill-grid': id === 'skills' }]}>
-    {items.map((item) => {
+    {orderedItems.map((item) => {
       const project = 'id' in item;
       const brand = project ? item.id : item.repository;
+      const inactive = project && item.status !== undefined;
       return (
-        <article class="catalog-card" data-brand={brand}>
+        <article
+          class="catalog-card"
+          data-brand={brand}
+          data-availability={inactive ? 'inactive' : undefined}
+        >
           <div class="catalog-card-visual">
             <AppVisual id={brand} name={item.name} lang={lang} compact />
           </div>

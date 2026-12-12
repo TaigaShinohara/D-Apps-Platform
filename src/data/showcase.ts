@@ -95,8 +95,8 @@ export const projects: readonly ProjectEntry[] = [
     platform: 'macOS / Windows',
     repository: 'hyper-capslock',
     summary: {
-      ja: 'CapsLockを、AI開発のコックピットに。単押し=Esc、長押し=Hyper（Ctrl+Alt+Shift+Cmd/Win）。バイブコーディング特化のキー配置。',
-      en: 'Turn CapsLock into an AI-development cockpit: tap for Esc, hold for Hyper (Ctrl+Alt+Shift+Cmd/Win). A vibe-coding keymap for macOS (Karabiner) and Windows (Kanata + AutoHotkey).',
+      ja: 'CapsLockをAI開発のコックピットに。単押し=Esc、長押し=Hyperキーとして使う、バイブコーディング特化のキー配置。',
+      en: 'Turn CapsLock into an AI-development cockpit: tap for Esc, hold for Hyper. A vibe-coding keymap for macOS and Windows.',
     },
   },
   {
