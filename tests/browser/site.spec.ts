@@ -471,6 +471,36 @@ test('revoked URLs cannot be downloaded or linked from public app pages', async 
       expect(targets.some((target) => revoked.includes(target))).toBe(false);
     }
 });
+test('shared header keeps its designed colors on project detail pages', async ({
+  page,
+}) => {
+  // CSS の読み込み順で @layer の優先順位が逆転し、プロジェクト詳細だけ
+  // ヘッダーがリンク色（青）になった事故（2026-12-12 監査 M1）の再発防止。
+  const headerColor = async (path: string) => {
+    await page.goto(path);
+    return page
+      .locator('.header-links a')
+      .first()
+      .evaluate((el) => getComputedStyle(el).color);
+  };
+  const homeColor = await headerColor('/ja/');
+  expect(homeColor).toBe('rgb(88, 102, 122)');
+  expect(await headerColor('/ja/projects/uroboe/')).toBe(homeColor);
+  expect(await headerColor('/en/projects/uroboe/')).toBe(homeColor);
+});
+test('homepage lists inactive projects last and demoted', async ({ page }) => {
+  await page.goto('/ja/');
+  const cards = page.locator('#projects .catalog-card');
+  await expect(cards.last()).toHaveAttribute('data-availability', 'inactive');
+  await expect(cards.nth(-2)).toHaveAttribute('data-availability', 'inactive');
+  const names = await cards.locator('h3').allTextContents();
+  expect(
+    names
+      .slice(-2)
+      .map((name) => name.trim())
+      .sort(),
+  ).toEqual(['Deeple', 'Deeplik']);
+});
 test('direct release bytes available for deterministic download test', async () => {
   test.skip(!oneclipAvailable, 'OneClip distribution is currently stopped');
   expect((await readFile('.artifacts/releases/OneClip-1.0.1.zip')).length).toBe(
