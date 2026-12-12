@@ -41,6 +41,8 @@
     "typescript": "6.0.3"
   },
   "overrides": {
-    "tar": "8.1.5"
+    "tar": "8.1.5",
+    "css-select": "^7.0.0",
+    "css-what": "^8.1.0"
   }
 }

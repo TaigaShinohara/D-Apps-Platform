@@ -26,8 +26,13 @@ const ja = lang === 'ja';
     {items.map((item) => {
       const project = 'id' in item;
       const brand = project ? item.id : item.repository;
+      const inactive = project && item.status !== undefined;
       return (
-        <article class="catalog-card" data-brand={brand}>
+        <article
+          class="catalog-card"
+          data-brand={brand}
+          data-availability={inactive ? 'inactive' : undefined}
+        >
           <div class="catalog-card-visual">
             <AppVisual id={brand} name={item.name} lang={lang} compact />
           </div>

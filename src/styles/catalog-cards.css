@@ -1,3 +1,5 @@
+@layer reset, base, components, responsive;
+
 @layer components {
   .catalog-card {
     position: relative;
@@ -169,5 +171,17 @@
   }
   .catalog-card[data-brand='external-reason-motivation-review-skill'] {
     --card-accent: #86562e;
+  }
+
+  /* 提供終了・開発休止中は現役より一段引いて見せる */
+  .catalog-card[data-availability='inactive'] .catalog-card-visual {
+    filter: grayscale(0.7);
+    opacity: 0.8;
+  }
+  .catalog-card[data-availability='inactive'] .catalog-card-link {
+    color: var(--muted);
+  }
+  .catalog-card[data-availability='inactive'] .catalog-card-link::after {
+    opacity: 0.55;
   }
 }

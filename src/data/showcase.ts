@@ -95,8 +95,8 @@ export const projects: readonly ProjectEntry[] = [
     platform: 'macOS / Windows',
     repository: 'hyper-capslock',
     summary: {
-      ja: 'CapsLockを、AI開発のコックピットに。単押し=Esc、長押し=Hyper（Ctrl+Alt+Shift+Cmd/Win）。バイブコーディング特化のキー配置。',
-      en: 'Turn CapsLock into an AI-development cockpit: tap for Esc, hold for Hyper (Ctrl+Alt+Shift+Cmd/Win). A vibe-coding keymap for macOS (Karabiner) and Windows (Kanata + AutoHotkey).',
+      ja: 'CapsLockをAI開発のコックピットに。単押し=Esc、長押し=Hyperキーとして使う、バイブコーディング特化のキー配置。',
+      en: 'Turn CapsLock into an AI-development cockpit: tap for Esc, hold for Hyper. A vibe-coding keymap for macOS and Windows.',
     },
   },
   {
@@ -349,20 +349,6 @@ export const projects: readonly ProjectEntry[] = [
     },
   },
   {
-    id: 'deeplik',
-    name: 'Deeplik',
-    detail: {
-      ja: 'プロフィールから友だちとつながり、1対1の会話やグループトークを始められるように設計しました。',
-      en: 'The app was designed around meeting friends through profiles and talking in private or group conversations.',
-    },
-    platform: 'iOS / Android',
-    status: { ja: '開発休止中', en: 'Development paused' },
-    summary: {
-      ja: 'プロフィールを共有し、選んだ友だちと個別・グループで話せるアプリ。',
-      en: 'Share a profile and talk with friends in one-to-one or group chats.',
-    },
-  },
-  {
     id: 'mori',
     name: 'mori',
     detail: {
@@ -386,6 +372,20 @@ export const projects: readonly ProjectEntry[] = [
     summary: {
       ja: '月齢や次の流星群を、スマホや腕時計から確認できる星空時計。',
       en: 'Check the Moon’s age and upcoming meteor showers from a phone or watch.',
+    },
+  },
+  {
+    id: 'deeplik',
+    name: 'Deeplik',
+    detail: {
+      ja: 'プロフィールから友だちとつながり、1対1の会話やグループトークを始められるように設計しました。',
+      en: 'The app was designed around meeting friends through profiles and talking in private or group conversations.',
+    },
+    platform: 'iOS / Android',
+    status: { ja: '開発休止中', en: 'Development paused' },
+    summary: {
+      ja: 'プロフィールを共有し、選んだ友だちと個別・グループで話せるアプリ。',
+      en: 'Share a profile and talk with friends in one-to-one or group chats.',
     },
   },
   {
