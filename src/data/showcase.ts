@@ -240,8 +240,8 @@ export const projects: readonly ProjectEntry[] = [
     platform: 'macOS / Windows',
     repository: 'hyper-capslock',
     summary: {
-      ja: 'CapsLockを、AI開発のコックピットに。単押し=Esc、長押し=Hyper（Ctrl+Alt+Shift+Cmd/Win）。バイブコーディング特化のキー配置。',
-      en: 'Turn CapsLock into an AI-development cockpit: tap for Esc, hold for Hyper (Ctrl+Alt+Shift+Cmd/Win). A vibe-coding keymap for macOS (Karabiner) and Windows (Kanata + AutoHotkey).',
+      ja: 'CapsLockをAI開発のコックピットに。単押し=Esc、長押し=Hyperキーとして使う、バイブコーディング特化のキー配置。',
+      en: 'Turn CapsLock into an AI-development cockpit: tap for Esc, hold for Hyper. A vibe-coding keymap for macOS and Windows.',
     },
   },
   {
@@ -327,6 +327,7 @@ export const skills: readonly SkillEntry[] = [
   {
     name: 'Mobile Onboarding',
     repository: 'mobile-onboarding',
+    members: ['mobile-onboarding-design'],
     summary: {
       ja: 'アプリの特徴を読み取り、初めて使う人が操作を覚えられるオンボーディングを設計・実装。',
       en: 'Design and implement onboarding that teaches people how to use a mobile app.',
@@ -348,6 +349,7 @@ export const skills: readonly SkillEntry[] = [
   {
     name: 'Easy i18n',
     repository: 'easy-i18n-skill',
+    members: ['app-i18n-localization'],
     summary: {
       ja: '翻訳文を1つのICUカタログで管理し、変更した箇所から多言語対応を進めるスキル。',
       en: 'Keep translations in one ICU catalog and translate changed strings as the app evolves.',
@@ -356,6 +358,7 @@ export const skills: readonly SkillEntry[] = [
   {
     name: 'Simple Glass',
     repository: 'simple-glass-skill',
+    members: ['simple-glass-ui'],
     summary: {
       ja: '透け感のあるUIを、さまざまなプラットフォームで設計・実装するためのスキル。',
       en: 'Design and implement translucent glass effects across app and web platforms.',
@@ -364,6 +367,7 @@ export const skills: readonly SkillEntry[] = [
   {
     name: 'Minimal Information Design',
     repository: 'minimal-information-design-skill',
+    members: ['minimal-information-design'],
     summary: {
       ja: 'アプリの情報量を減らし、文字に頼らずアイコン・図形・操作UIで伝える。分割・折りたたみ・段階表示で、読まなくても直感的に使える設計にするスキル。',
       en: 'A skill to reduce app information load — less text, more icons, shapes and UI, with paging, folding and progressive disclosure so apps feel intuitive without reading.',

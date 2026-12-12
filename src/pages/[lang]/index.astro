@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import AppCard from '../../components/AppCard.astro';
+import AppIcon from '../../components/AppIcon.astro';
 import ShowcaseSection from '../../components/ShowcaseSection.astro';
 import { projects, skills } from '../../data/showcase';
 import { apps, locales, categories, type Locale } from '../../lib/catalog';
@@ -24,7 +25,9 @@ const platforms = [
 <Layout
   lang={lang}
   title={
-    ja ? '毎日に、ちょうどいいアプリを。' : 'Good tools for everyday things.'
+    ja
+      ? '毎日に、ちょうどいいアプリを。'
+      : 'Good tools. Everyday possibilities.'
   }
   description={
     ja
@@ -110,15 +113,15 @@ const platforms = [
   </section>
   <div class="principles wrap">
     <p>
-      <span aria-hidden="true">◎</span>
+      <span aria-hidden="true"></span>
       {ja ? '登録なしで、すぐに。' : 'No sign-up. Just apps.'}
     </p>
     <p>
-      <span aria-hidden="true">↗</span>
+      <span aria-hidden="true"></span>
       {ja ? '配布元を、わかりやすく。' : 'Clear download sources.'}
     </p>
     <p>
-      <span aria-hidden="true">◇</span>
+      <span aria-hidden="true"></span>
       {ja ? '行動の追跡はしません。' : 'No behavioral tracking.'}
     </p>
   </div>
@@ -179,17 +182,26 @@ const platforms = [
     <div class="section-heading">
       <h2 id="music-heading">{ja ? '音楽プロジェクト' : 'Music project'}</h2>
     </div>
-    <article class="showcase-card">
-      <h3>
-        <a href="/wavarium/" hreflang="ja">
-          {ja ? 'WAV/ARIUM' : 'WAV/ARIUM (Japanese)'}
+    <article class="catalog-card music-card" data-brand="wavarium">
+      <header class="catalog-card-heading">
+        <AppIcon id="wavarium" name="WAV/ARIUM" />
+        <h3>
+          <a href="/wavarium/" hreflang="ja">
+            {ja ? 'WAV/ARIUM' : 'WAV/ARIUM (Japanese)'}
+          </a>
+        </h3>
+      </header>
+      <div class="catalog-card-body">
+        <p class="card-summary">
+          {ja
+            ? '音楽集団 WAV/ARIUM のデビューに向けた制作の記録。'
+            : 'A production diary following music collective WAV/ARIUM toward its debut.'}
+        </p>
+        <a class="text-link" href="/wavarium/" hreflang="ja">
+          {ja ? '制作の記録を見る' : 'Read the production diary'}
+          <span aria-hidden="true">→</span>
         </a>
-      </h3>
-      <p class="card-summary">
-        {ja
-          ? '音楽集団 WAV/ARIUM のデビューに向けた制作の記録。'
-          : 'A production diary following music collective WAV/ARIUM toward its debut.'}
-      </p>
+      </div>
     </article>
   </section>
   <ShowcaseSection

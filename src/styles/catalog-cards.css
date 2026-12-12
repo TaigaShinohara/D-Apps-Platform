@@ -1,3 +1,5 @@
+@layer reset, base, components, responsive;
+
 @layer components {
   .catalog-card {
     --card-accent: var(--art-accent, #31536e);
@@ -128,5 +130,43 @@
   }
   .catalog-card[data-brand='minimal-information-design-skill'] {
     --card-accent: #ac3f59;
+  }
+  .catalog-card[data-brand='wavarium'] {
+    --card-accent: #0e6b7a;
+  }
+
+  /* 一覧では各カードを自然な高さにし、短いカードの空白を残さない */
+  .showcase .app-grid {
+    align-items: start;
+  }
+
+  /* 提供終了・開発休止中は現役より一段引いて見せる */
+  .catalog-card[data-availability='inactive'] {
+    --card-accent: #7d8ca3;
+  }
+  .catalog-card[data-availability='inactive'] .catalog-icon img {
+    filter: grayscale(0.75);
+    opacity: 0.75;
+  }
+  .catalog-card[data-availability='inactive'] h3 a {
+    color: var(--muted);
+  }
+
+  /* 音楽プロジェクトは横長の1枚カード */
+  @media (min-width: 761px) {
+    .catalog-card.music-card {
+      flex-direction: row;
+      align-items: stretch;
+    }
+    .catalog-card.music-card .catalog-card-heading {
+      flex: 0 0 38%;
+      border-radius: 16px 0 0 16px;
+      border-block-end: none;
+      border-inline-end: 1px solid
+        color-mix(in srgb, var(--card-accent) 14%, var(--line));
+    }
+    .catalog-card.music-card .catalog-card-body {
+      justify-content: center;
+    }
   }
 }

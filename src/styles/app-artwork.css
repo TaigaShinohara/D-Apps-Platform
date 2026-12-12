@@ -1,3 +1,5 @@
+@layer reset, base, components, responsive;
+
 @layer components {
   .app-hero {
     --art-bg: #edf3f8;
