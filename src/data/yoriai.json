@@ -4,16 +4,16 @@
   "status": "published",
   "category": "utilities",
   "summary": {
-    "ja": "今日の気分に合わせて、AIバーテンダーが一杯を提案。",
-    "en": "An AI bartender suggests a drink to match how you feel today."
+    "ja": "静かなバーで、今の気持ちを一杯のカクテルとして記録する。",
+    "en": "Record how you feel as a cocktail in a quiet bar."
   },
   "tagline": {
-    "ja": "今日の気分に、ひとつのレシピ。",
-    "en": "A recipe for how you feel today."
+    "ja": "気持ちを一杯に、静かなバーの記録帳。",
+    "en": "Your feelings in a glass, kept in a quiet bar."
   },
   "description": {
-    "ja": "今日の気分を伝えると、AIバーテンダーがオリジナルのカクテルとレシピを提案します。Appleのヘルスケアと連携して、歩数や睡眠などのデータを提案に活用できます。",
-    "en": "Tell the AI bartender how you feel to get an original cocktail suggestion and recipe. Apple Health integration can use information such as steps and sleep to personalize suggestions."
+    "ja": "静かなバーを舞台にした、気持ちの記録アプリです。「キラキラ」と「モヤモヤ」をタップして今の気持ちの配合を一杯に注ぎ、カクテルとして残します。バーテンダーが短い言葉を添え、過去の記録はカレンダーやグラフで振り返れます。アカウント登録は不要です。",
+    "en": "A mood journal set in a quiet bar. Tap “Kira-kira” (bright) and “Moya-moya” (cloudy) to pour today’s mix of feelings into a glass and keep it as a cocktail. The bartender adds a few words, and you can look back on past entries in a calendar or graph. No account needed."
   },
   "price": { "ja": "無料", "en": "Free" },
   "requirements": {
@@ -29,17 +29,21 @@
     "en": "According to the App Store description, mood, notes, and health records stay on your device and are not sent to the developer’s servers. If you turn on weather, location coordinates and the IP address needed for the connection are sent to Open-Meteo. The developer’s App Store disclosure says approximate location may be collected for app functionality and linked to your identity. See App Privacy on the App Store for details."
   },
   "limitations": {
-    "ja": "カクテルやアルコールに関する表現を含みます。レシピの提案は娯楽向けです。",
-    "en": "The app contains references to cocktails and alcohol. Recipe suggestions are for entertainment."
+    "ja": "カクテルやバーは気持ちを記録するための表現で、酒類の販売はありません。医療機器ではなく、病気の診断や治療を目的としません。書き出したファイルは暗号化されません。",
+    "en": "The cocktails and bar are a way to record feelings; no alcohol is sold. The app is not a medical device and is not intended to diagnose or treat any condition. Exported files are not encrypted."
   },
   "features": [
     {
-      "ja": "気分に合わせたカクテルとレシピの提案",
-      "en": "Cocktail and recipe suggestions based on your mood"
+      "ja": "「キラキラ」と「モヤモヤ」の配合で、今の気持ちを一杯に記録",
+      "en": "Record your mood as a mix of bright and cloudy feelings"
     },
     {
-      "ja": "提案されたカクテルのコレクション",
-      "en": "A collection of suggested cocktails"
+      "ja": "カレンダー・グラフ・一覧で記録を振り返る",
+      "en": "Look back on entries in a calendar, graph, or list"
+    },
+    {
+      "ja": "任意でヘルスケアや天気を、同じ日の気持ちと並べて見る",
+      "en": "Optionally view Apple Health data and weather next to the same day’s mood"
     }
   ],
   "instructions": [
@@ -48,8 +52,8 @@
       "en": "Get the app from the App Store."
     },
     {
-      "ja": "今日の気分を入力し、提案されたレシピを見ます。",
-      "en": "Enter how you feel today and explore the suggested recipe."
+      "ja": "「キラキラ」と「モヤモヤ」をタップして、今の気持ちを一杯に注ぎます。",
+      "en": "Tap “Kira-kira” and “Moya-moya” to pour how you feel into a glass."
     }
   ],
   "updated": "2026-12-13",

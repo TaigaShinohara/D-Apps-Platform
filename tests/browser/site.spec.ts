@@ -338,6 +338,10 @@ test('the homepage distinguishes development projects and public skills from app
       'termux-baby',
       'idea-horihori',
       'qr-ikkiyomi',
+      'pdf-no-kotae',
+      'pixel-watch-connect',
+      'yotei-no-kotae',
+      'yorunoichimai',
     ]) {
       await expect(
         projects.locator(`a[href="${github}${repo}"]`),
@@ -375,7 +379,9 @@ test('the homepage distinguishes development projects and public skills from app
       expect(sitemap).toContain(canonicalOrigin + route);
       const detail = await request.get(route);
       expect(detail.ok(), route).toBe(true);
-      expect(await detail.text()).toContain(github + skill.repository);
+      expect(await detail.text()).toContain(
+        github + (skill.githubRepository ?? skill.repository),
+      );
     }
     const icons = page.locator('.catalog-card-visual img');
     await expect(icons).toHaveCount(
