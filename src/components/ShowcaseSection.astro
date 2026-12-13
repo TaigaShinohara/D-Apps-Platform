@@ -1,5 +1,6 @@
 ---
 import {
+  githubUrl,
   projectStatus,
   type ProjectEntry,
   type SkillEntry,
@@ -54,7 +55,7 @@ const ja = lang === 'ja';
             {item.repository && (
               <a
                 class="catalog-source"
-                href={`https://github.com/TaigaShinohara/${item.repository}`}
+                href={githubUrl(item)}
                 rel="noopener noreferrer"
               >
                 {ja ? 'GitHubで見る' : 'View on GitHub'}

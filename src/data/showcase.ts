@@ -6,6 +6,8 @@ export interface ShowcaseEntry {
   name: string;
   summary: Bilingual;
   repository?: string;
+  /** Current GitHub repository name, when it was renamed after `repository` became the page ID. */
+  githubRepository?: string;
   members?: readonly string[];
 }
 
@@ -19,6 +21,11 @@ export interface ProjectEntry extends ShowcaseEntry {
 export interface SkillEntry extends ShowcaseEntry {
   repository: string;
   detail: Bilingual;
+}
+
+export function githubUrl(entry: ShowcaseEntry) {
+  const name = entry.githubRepository ?? entry.repository;
+  return name ? `https://github.com/TaigaShinohara/${name}` : undefined;
 }
 
 export function projectStatus(project: ProjectEntry, lang: Locale) {
@@ -407,6 +414,7 @@ export const skills: readonly SkillEntry[] = [
   {
     name: 'Concept-driven UX',
     repository: 'concept-driven-ux',
+    githubRepository: 'concept-driven-ux-skill',
     detail: {
       ja: 'まず誰にどんな体験を届けるかを定めます。その意図をもとに既存の機能や導線を見直し、全体のバランスを点検して、独立したレビューにかけます。',
       en: 'Define who the experience is for and what it should feel like. Use that intent to evaluate features and flows, check the balance across the app, and prepare an independent review.',
@@ -420,6 +428,7 @@ export const skills: readonly SkillEntry[] = [
   {
     name: 'Mobile Onboarding',
     repository: 'mobile-onboarding',
+    githubRepository: 'mobile-onboarding-design-skill',
     detail: {
       ja: '初回起動で覚える操作を絞り、画面ごとに伝えたいことを一つにします。説明を読んで終わる代わりに、手順を試しながらアプリ本編へ進める導線を作ります。',
       en: 'Decide what a first-time user needs to learn and give each screen a single job. Build a short sequence where people can try the key action before entering the app.',
@@ -432,6 +441,7 @@ export const skills: readonly SkillEntry[] = [
   {
     name: 'Store Submission Skills',
     repository: 'store-submission-skills',
+    githubRepository: 'store-submission-skill',
     detail: {
       ja: '審査前に必要事項を確認し、ストア向けの紹介文・キーワード・スクリーンショットを用意します。提出手順では、ストア側で入力や送信が必要な項目を追えます。',
       en: 'Check review requirements, prepare store descriptions, keywords and screenshots, then follow the submission steps to see what still needs to be entered or sent in the store console.',
@@ -449,6 +459,7 @@ export const skills: readonly SkillEntry[] = [
   {
     name: 'Easy i18n',
     repository: 'easy-i18n-skill',
+    githubRepository: 'app-i18n-localization-skill',
     detail: {
       ja: '画面の文言を意味のあるキーに置き換え、翻訳カタログを一か所に集めます。原文を更新したら、変更箇所に絞って翻訳を更新できます。',
       en: 'Give UI strings semantic keys and collect them in one translation catalog. When the original changes, update the translations for the affected strings.',
@@ -461,6 +472,7 @@ export const skills: readonly SkillEntry[] = [
   {
     name: 'Simple Glass',
     repository: 'simple-glass-skill',
+    githubRepository: 'simple-glass-ui-skill',
     detail: {
       ja: '背景のぼかし、透明度、境界線を組み合わせてガラスの質感を作ります。Webとモバイルの実装例をもとに、背景が変わっても文字や操作が読み取れるように調整します。',
       en: 'Combine background blur, opacity and borders to give a surface a glass finish. Use implementation recipes for web and mobile to keep text and controls legible across backgrounds.',
