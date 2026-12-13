@@ -12,25 +12,25 @@
     "en": "A shelf for the media you collect."
   },
   "description": {
-    "ja": "写真や動画、音声、PDFをカタログに整理するメディアライブラリです。公開中のAndroidプレビュー版 v1.0.12-oss.2 を試せます。",
-    "en": "Organize photos, videos, audio, and PDFs in a media library with catalogs. The public Android preview is v1.0.12-oss.2."
+    "ja": "写真や動画、音声、PDFをカタログに整理するメディアライブラリです。iPhone・iPad版はApp Storeで公開中。Android版はGitHubでプレビュー版 v1.0.12-oss.2 を試せます。",
+    "en": "Organize photos, videos, audio, and PDFs in a media library with catalogs. The iPhone and iPad app is on the App Store. On Android, you can try the v1.0.12-oss.2 preview from GitHub."
   },
   "price": { "ja": "無料・オープンソース", "en": "Free and open source" },
   "requirements": {
-    "ja": "Android 7.0以降。GitHubから入手するAPK形式。",
-    "en": "Android 7.0 or later. Distributed as an APK on GitHub."
+    "ja": "iPhone・iPad：iOS / iPadOS 15.0以降（App Store）。Android：Android 7.0以降、GitHubから入手するAPK形式のプレビュー版。",
+    "en": "iPhone and iPad: iOS / iPadOS 15.0 or later (App Store). Android: Android 7.0 or later, as a preview APK from GitHub."
   },
   "permissions": {
-    "ja": "整理するファイルを端末の選択画面で指定します。公開APKにはカメラ、生体認証、通知などの機能に使う権限が含まれます。ストア外のAPKを入れるときは、Androidがインストール元ごとの許可を求めることがあります。",
-    "en": "Choose which files to import in the device picker. The public APK declares permissions for features such as the camera, biometrics, and notifications. When installing an APK outside a store, Android may require permission for the specific installer."
+    "ja": "整理するファイルは端末の選択画面で指定します。対応端末では生体認証でアプリをロックできます。Androidの公開APKにはカメラ、生体認証、通知などの機能に使う権限が含まれます。ストア外のAPKを入れるときは、Androidがインストール元ごとの許可を求めることがあります。",
+    "en": "Choose which files to import in the device picker. On supported devices, you can lock the app with biometrics. The public Android APK declares permissions for features such as the camera, biometrics, and notifications. When installing an APK outside a store, Android may require permission for the specific installer."
   },
   "privacy": {
-    "ja": "公開元は、取り込んだメディアを端末内で管理するアプリとして案内しています。画像・動画・音声・PDFは、選んだファイルだけを取り込んでください。",
-    "en": "The publisher describes CharmShelf as a local media library that manages imported files on your device. You choose which images, videos, audio files, and PDFs to import."
+    "ja": "公開元は、取り込んだメディアを端末内で管理するアプリとして案内しています。App Storeの開発者申告は「データの収集なし」です。画像・動画・音声・PDFは、選んだファイルだけを取り込んでください。",
+    "en": "The publisher describes CharmShelf as a local media library that manages imported files on your device. The developer’s App Store disclosure is “Data Not Collected.” You choose which images, videos, audio files, and PDFs to import."
   },
   "limitations": {
-    "ja": "公開APKはエミュレーターでインストールと起動を確認済みです。このAPK自体の実機操作、バックアップ・復元、ファイル共有、背景音声は未確認です。TagShelfからの自動移行はありません。重要なファイルの原本とバックアップを残して試してください。",
-    "en": "The publisher checked installation and launch on an emulator. Physical-device operation, backup and restore, file sharing, and background audio have not been checked with this APK. TagShelf data does not migrate automatically. Keep your original files and backups when trying the preview."
+    "ja": "バックアップファイルは暗号化されません。Androidの公開APKはエミュレーターでインストールと起動を確認済みで、このAPK自体の実機操作、バックアップ・復元、ファイル共有、背景音声は未確認です。TagShelfからの自動移行はありません。重要なファイルの原本とバックアップを残して使ってください。",
+    "en": "Backup files are not encrypted. The publisher checked installation and launch of the public Android APK on an emulator; physical-device operation, backup and restore, file sharing, and background audio have not been checked with this APK. TagShelf data does not migrate automatically. Keep your original files and backups."
   },
   "features": [
     {
@@ -44,19 +44,29 @@
   ],
   "instructions": [
     {
-      "ja": "GitHubのプレビュー版ページで検証範囲と導入手順を確認します。",
-      "en": "Read the preview’s validation notes and setup instructions on GitHub."
+      "ja": "iPhone・iPadではApp Storeからアプリを入手します。",
+      "en": "On iPhone or iPad, get the app from the App Store."
+    },
+    {
+      "ja": "Androidでは、GitHubのプレビュー版ページで検証範囲と導入手順を確認します。",
+      "en": "On Android, read the preview’s validation notes and setup instructions on GitHub."
     },
     {
       "ja": "リリースページのAssetsから署名済みAPKと照合用のSHA-256を入手します。",
       "en": "Get the signed APK and SHA-256 checksum from the release assets."
     }
   ],
-  "updated": "2026-11-17",
+  "updated": "2026-12-13",
   "sourceUrl": "https://github.com/TaigaShinohara/CharmShelf",
   "supportUrl": "https://github.com/TaigaShinohara/CharmShelf/issues",
   "license": "MIT",
   "distributions": [
+    {
+      "kind": "store",
+      "platform": "iPhone / iPad",
+      "store": "apple",
+      "url": "https://apps.apple.com/jp/app/charmshelf/id6838170285"
+    },
     {
       "kind": "github-preview",
       "platform": "Android",

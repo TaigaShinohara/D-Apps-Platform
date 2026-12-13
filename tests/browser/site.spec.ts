@@ -243,6 +243,13 @@ test('published external apps can be reached in both languages without JavaScrip
     {
       id: 'charmshelf',
       name: 'CharmShelf',
+      url: 'https://apps.apple.com/jp/app/charmshelf/id6838170285',
+      ja: 'App Storeで見る',
+      en: 'View on App Store',
+    },
+    {
+      id: 'charmshelf',
+      name: 'CharmShelf',
       url: 'https://github.com/TaigaShinohara/CharmShelf/releases/tag/v1.0.12-oss.2',
       ja: 'GitHubでプレビュー版を見る',
       en: 'View preview on GitHub',

@@ -17,16 +17,16 @@
   },
   "price": { "ja": "無料", "en": "Free" },
   "requirements": {
-    "ja": "iPhone、iOS 13.0以降。App Storeの年齢区分は18+。",
-    "en": "iPhone with iOS 13.0 or later. Rated 18+ on the App Store."
+    "ja": "iPhone、iOS 15.0以降。Apple M1以降のチップを搭載したMac（macOS 12.0以降）とApple Vision Pro（visionOS 1.0以降）でも使えます。App Storeの年齢区分は18+。",
+    "en": "iPhone with iOS 15.0 or later. Also runs on Mac with Apple M1 or later (macOS 12.0 or later) and Apple Vision Pro (visionOS 1.0 or later). Rated 18+ on the App Store."
   },
   "permissions": {
-    "ja": "Appleのヘルスケアと連携する場合、HealthKit経由で選んだ項目の読み取りを許可します。",
-    "en": "If you link Apple Health, grant read access through HealthKit for the data you choose to share."
+    "ja": "Appleのヘルスケアとの連携は任意で、HealthKit経由で選んだ項目の読み取りだけを許可します。天気の取得も任意で、位置情報を使うか都市を手動で選べます。",
+    "en": "Apple Health integration is optional and read-only; grant HealthKit access only for the data you choose. Weather is also optional; use your location or choose a city manually."
   },
   "privacy": {
-    "ja": "App Storeでは、開発者はHealthKitから取得したデータをアプリ内の分析に使用し、外部へ送信しないと説明しています。詳しくはApp Storeの「アプリのプライバシー」を確認してください。",
-    "en": "On the App Store, the developer states that HealthKit data is analyzed in the app and is not sent externally. See App Privacy on the App Store for details."
+    "ja": "App Storeの説明では、気持ち・メモ・健康の記録は端末内に保存され、開発者のサーバーへ送信されません。天気を取得する場合は、位置座標と通信に必要なIPアドレスがOpen-Meteoへ送信されます。App Storeの開発者申告では、アプリの機能のためにおおよその位置情報が収集され、利用者に関連付けられる場合があります。詳しくはApp Storeの「アプリのプライバシー」を確認してください。",
+    "en": "According to the App Store description, mood, notes, and health records stay on your device and are not sent to the developer’s servers. If you turn on weather, location coordinates and the IP address needed for the connection are sent to Open-Meteo. The developer’s App Store disclosure says approximate location may be collected for app functionality and linked to your identity. See App Privacy on the App Store for details."
   },
   "limitations": {
     "ja": "カクテルやアルコールに関する表現を含みます。レシピの提案は娯楽向けです。",
@@ -52,7 +52,7 @@
       "en": "Enter how you feel today and explore the suggested recipe."
     }
   ],
-  "updated": "2026-11-17",
+  "updated": "2026-12-13",
   "supportUrl": "https://chlorinated-gatsby-142.notion.site/YoriAI-2f3d6edf2c7780189fbef94a355dc7dd",
   "license": "App Store",
   "distributions": [
