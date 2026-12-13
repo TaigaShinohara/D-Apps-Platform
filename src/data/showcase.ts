@@ -356,6 +356,62 @@ export const projects: readonly ProjectEntry[] = [
     },
   },
   {
+    id: 'pdf-no-kotae',
+    name: 'PDFのこたえ',
+    detail: {
+      ja: '前に読んでいた文書が本棚の一番上に並び、続きから読めます。マーカーやメモ、署名、ページの結合・分割・並べ替えまで端末の中で完結します。広告もアカウント登録もなく、通信も行いません。公開はAndroid版から予定しています。',
+      en: 'The document you were reading sits at the top of your shelf, ready to continue. Highlights, notes, signatures and page merging, splitting and reordering all happen on the device. No ads, no account and no network access. Android comes first when it is released.',
+    },
+    platform: 'Android',
+    repository: 'pdf-no-kotae',
+    summary: {
+      ja: '広告なし・登録なしで、端末の中だけで使うPDFリーダー。届いたPDFに署名して、その場で送り返せる。',
+      en: 'A PDF reader with no ads or sign-up that keeps your files on the device. Sign a PDF you received and send it straight back.',
+    },
+  },
+  {
+    id: 'pixel-watch-connect',
+    name: 'Pixel Watch かんたん接続',
+    detail: {
+      ja: 'Pixel WatchとMacを、Wi-Fiデバッグ（adb）でつなぐツールです。毎回変わる接続ポートを自動で探して接続し、時計の名前やバッテリー、Androidのバージョンを表示します。APKを選んで時計に入れることもできます。GitHubのReleasesで、Developer ID署名とAppleの公証を済ませたアプリを配布しています。',
+      en: 'Connects a Pixel Watch to a Mac over wireless debugging (adb). It finds the port that changes each time, connects automatically, and shows the watch name, battery and Android version. You can also choose an APK to install on the watch. A Developer ID–signed, Apple-notarized app is available from GitHub Releases.',
+    },
+    platform: 'macOS',
+    repository: 'pixel-watch-connect',
+    summary: {
+      ja: 'Pixel WatchとMacを、ポート番号を調べずにつなぐ小さなツール。',
+      en: 'A small tool that connects a Pixel Watch to a Mac without looking up port numbers.',
+    },
+  },
+  {
+    id: 'yotei-no-kotae',
+    name: '予定のこたえ',
+    detail: {
+      ja: '月のグリッドが主役で、予定はドットではなく名前の文字で読めます。繰り返し予定、複数のリマインダー、祝日、ウィジェット、.icsの読み込み・書き出し、自動バックアップに対応しています。Googleカレンダーとの同期は開発中です。',
+      en: 'The month grid comes first, and events show their names instead of dots. It supports repeating events, multiple reminders, holidays, widgets, .ics import and export, and automatic backups. Google Calendar sync is in development.',
+    },
+    platform: 'Android',
+    repository: 'yotei-no-kotae',
+    summary: {
+      ja: '開いたら3秒で月の見通しがわかる、見やすさ特化のカレンダー。',
+      en: 'A calendar built for readability: see your month at a glance within three seconds.',
+    },
+  },
+  {
+    id: 'yorunoichimai',
+    name: 'よるの1まい',
+    detail: {
+      ja: '寝る前に30秒〜3分話すと、端末のAIが言い淀みや誤変換を整え、要約と原文を「今日の1枚」にまとめます。話していない内容をAIが足すことはありません。天気と気圧を添えて残し、連続記録や採点はありません。',
+      en: 'Talk for 30 seconds to 3 minutes before bed. On-device AI tidies filler words and transcription errors, then keeps a summary and your original words on one card for the day. It never adds things you did not say. Weather and air pressure are noted, with no streaks or scores.',
+    },
+    platform: 'Android / iOS',
+    repository: 'yorunoichimai',
+    summary: {
+      ja: '書かなくていい。寝る前に声で話すと、今日が1枚に残る音声日記。',
+      en: 'No writing needed. Speak before bed and your day is kept on a single card.',
+    },
+  },
+  {
     id: 'mori',
     name: 'mori',
     detail: {

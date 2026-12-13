@@ -338,6 +338,10 @@ test('the homepage distinguishes development projects and public skills from app
       'termux-baby',
       'idea-horihori',
       'qr-ikkiyomi',
+      'pdf-no-kotae',
+      'pixel-watch-connect',
+      'yotei-no-kotae',
+      'yorunoichimai',
     ]) {
       await expect(
         projects.locator(`a[href="${github}${repo}"]`),
