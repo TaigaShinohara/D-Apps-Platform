@@ -335,9 +335,9 @@
     --art-accent: #854608;
   }
   [data-brand='pdf-no-kotae'] {
-    --art-bg: #f6ddd8;
-    --art-tint: #fff4f1;
-    --art-accent: #8a2f24;
+    --art-bg: #f9dde8;
+    --art-tint: #fff2f7;
+    --art-accent: #9c1048;
   }
   [data-brand='pixel-watch-connect'] {
     --art-bg: #d3ebe9;
@@ -345,14 +345,16 @@
     --art-accent: #24585b;
   }
   [data-brand='yotei-no-kotae'] {
-    --art-bg: #dbe5f5;
-    --art-tint: #f2f6fd;
-    --art-accent: #2f4a76;
+    --art-bg: #ececea;
+    --art-tint: #fafaf9;
+    --art-ink: #1b1b1b;
+    --art-accent: #3a3a3c;
   }
   [data-brand='yorunoichimai'] {
-    --art-bg: #dcdff0;
-    --art-tint: #f3f4fb;
-    --art-accent: #2d3557;
+    --art-bg: #f8ead0;
+    --art-tint: #fffaf0;
+    --art-ink: #2b2117;
+    --art-accent: #9a4610;
   }
   [data-brand='mochimori'] {
     --art-bg: #cfe9fa;
