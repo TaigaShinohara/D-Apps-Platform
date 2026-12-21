@@ -1,6 +1,7 @@
 ---
 import AppHero from '../../../components/AppHero.astro';
 import {
+  githubUrl,
   projects,
   projectStatus,
   type ProjectEntry,
@@ -21,6 +22,7 @@ const { project } = Astro.props as { project: ProjectEntry };
 const lang = Astro.params.lang as Locale;
 const ja = lang === 'ja';
 const status = projectStatus(project, lang);
+const source = githubUrl(project);
 ---
 
 <Layout
@@ -39,38 +41,22 @@ const status = projectStatus(project, lang);
       meta={[project.platform, status].filter(Boolean).join(' · ')}
       intro={project.summary[lang]}
       lang={lang}
-      getLabel={
-        project.repository
-          ? ja
-            ? '公開情報を見る'
-            : 'See availability'
-          : undefined
-      }
+      getLabel={source ? (ja ? 'ソースコード' : 'Source code') : undefined}
     />
-    <div class="detail-columns">
+    <div class:list={[{ 'detail-columns': source }]}>
       <section class="detail-content project-overview">
-        <h2>{ja ? 'どんなアプリ？' : 'What it does'}</h2>
+        <h2>{ja ? 'できること' : 'What it does'}</h2>
         <p class="lead">{project.detail[lang]}</p>
       </section>
-      <aside
-        id="get-app"
-        tabindex="-1"
-        class="download-panel"
-        aria-label={ja ? '公開情報' : 'Availability'}
-      >
-        <h2>{ja ? '公開状況' : 'Availability'}</h2>
-        <p>{status}</p>
-        {project.repository && (
-          <a
-            class="button"
-            href={`https://github.com/TaigaShinohara/${project.repository}`}
-            rel="noopener noreferrer"
-          >
-            {ja ? 'GitHubでソースを見る' : 'View source on GitHub'}
+      {source && (
+        <aside id="get-app" tabindex="-1" class="download-panel">
+          <h2>{ja ? 'ソースコード' : 'Source code'}</h2>
+          <a class="button" href={source} rel="noopener noreferrer">
+            {ja ? 'GitHubで見る' : 'View on GitHub'}
             <span aria-hidden="true">↗</span>
           </a>
-        )}
-      </aside>
+        </aside>
+      )}
     </div>
   </div>
 </Layout>
