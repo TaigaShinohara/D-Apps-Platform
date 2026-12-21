@@ -5,6 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { appDetails, apps } from '../../src/lib/catalog';
 import {
   projects as showcasedProjects,
+  projectStatus,
   skills as showcasedSkills,
 } from '../../src/data/showcase';
 import {
@@ -573,4 +574,38 @@ test('direct release bytes available for deterministic download test', async () 
   expect((await readFile('.artifacts/releases/OneClip-1.0.1.zip')).length).toBe(
     3821021,
   );
+});
+
+test('catalog distinguishes internal details from external sources and keeps project status visible once', async ({
+  page,
+}) => {
+  for (const lang of ['ja', 'en'] as const) {
+    await page.goto('/' + lang + '/');
+    const directions = await page
+      .locator('.catalog-card-link')
+      .evaluateAll((links) =>
+        links.map((link) => getComputedStyle(link, '::after').content),
+      );
+    expect(directions.length).toBe(
+      apps.length + showcasedProjects.length + showcasedSkills.length,
+    );
+    expect(directions.every((value) => value.includes('→'))).toBe(true);
+    await expect(
+      page.locator('.catalog-source').filter({ hasNotText: '↗' }),
+    ).toHaveCount(0);
+    for (const id of ['mori', 'imagecrate', 'deeple']) {
+      const project = showcasedProjects.find((entry) => entry.id === id)!;
+      await page.goto('/' + lang + '/projects/' + id + '/');
+      const status = projectStatus(project, lang);
+      await expect(page.locator('.app-hero-meta')).toContainText(status);
+      await expect(page.locator('.download-panel')).toHaveCount(
+        project.repository ? 1 : 0,
+      );
+      await expect(page.locator('.app-hero-get')).toHaveCount(
+        project.repository ? 1 : 0,
+      );
+      if (project.repository)
+        await expect(page.locator('.download-panel')).not.toContainText(status);
+    }
+  }
 });

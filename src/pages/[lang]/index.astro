@@ -27,35 +27,23 @@ const platforms = [
 
 <Layout
   lang={lang}
-  title={ja ? '毎日を、少し楽しく。' : 'Small apps. More ways to play.'}
+  title={ja ? 'アプリと作品' : 'Apps and projects'}
   description={
     ja
-      ? '小さなひと手間を、少し心地よく。D-Appsは、つくったアプリを用途と配布情報とともに紹介する場所です。'
-      : 'Thoughtful apps for everyday tasks. Explore what they do, how they work, and where to download them.'
+      ? 'D-Appsのアプリと作品を紹介します。用途や対応環境、配布元、データの扱いを確認できます。'
+      : 'Explore apps and projects from D-Apps. Check requirements, download sources and how each app handles your data.'
   }
 >
   <div class="studio-home">
     <section class="studio-hero wrap">
       <div class="studio-intro">
         <h1 id="content" tabindex="-1">
-          {ja ? (
-            <>
-              毎日を、
-              <br />
-              <span>少し楽しく。</span>
-            </>
-          ) : (
-            <>
-              Small apps.
-              <br />
-              <span>More ways</span> to play.
-            </>
-          )}
+          {ja ? 'アプリと作品' : 'Apps and projects'}
         </h1>
         <p>
           {ja
-            ? '撮る、つくる、ひと息つく。日々の小さな工夫から生まれたアプリと、いま育てている作品を集めました。'
-            : 'Capture something, make something, or take a breath. Explore apps born from small everyday ideas and projects still taking shape.'}
+            ? '写真を整理する。似合う色を探す。そんな日々の道具を集めました。'
+            : 'Find tools to organize photos, explore your colors and more.'}
         </p>
         <div class="studio-actions">
           <a class="button" href="#apps">
@@ -63,8 +51,8 @@ const platforms = [
             <span aria-hidden="true">↓</span>
           </a>
           <a class="text-link" href="#projects">
-            {ja ? '制作中の作品' : 'See the projects'}{' '}
-            <span aria-hidden="true">↘</span>
+            {ja ? 'ほかの作品' : 'More projects'}{' '}
+            <span aria-hidden="true">↓</span>
           </a>
         </div>
       </div>
@@ -83,7 +71,7 @@ const platforms = [
             priority
           />
           <span>
-            tiger screen shot <span aria-hidden="true">↗</span>
+            tiger screen shot <span aria-hidden="true">→</span>
           </span>
         </a>
         <a
@@ -94,7 +82,7 @@ const platforms = [
           <AppVisual id="omamori-pet" name="お守りペット" lang={lang} compact />
           <span>
             {ja ? 'お守りペット' : 'Omamori Pet'}{' '}
-            <span aria-hidden="true">↗</span>
+            <span aria-hidden="true">→</span>
           </span>
         </a>
         <a
@@ -104,7 +92,7 @@ const platforms = [
         >
           <AppVisual id="yoriai" name="yoriAI" lang={lang} compact />
           <span>
-            yoriAI <span aria-hidden="true">↗</span>
+            yoriAI <span aria-hidden="true">→</span>
           </span>
         </a>
       </div>
@@ -195,23 +183,16 @@ const platforms = [
       lang={lang}
     />
     <section class="promise wrap">
-      <div class="promise-symbol" aria-hidden="true">
-        d.
-      </div>
       <div>
-        <h2>
-          {ja
-            ? '使う前から、わかることを大切に。'
-            : 'Clarity comes before the download.'}
-        </h2>
+        <h2>{ja ? '入手前に確認できること' : 'Before you download'}</h2>
         <p>
           {ja
-            ? 'どんなアプリか。どこから届くか。データをどう扱うか。安心して選べるよう、一つひとつお伝えします。'
-            : 'What an app does. Where it comes from. How it handles your data. We put that information where you can find it.'}
+            ? '各アプリのページに、配布元や必要な権限、データの扱いを掲載しています。'
+            : 'Each app page lists the download source, required permissions and how the app handles your data.'}
         </p>
         <a class="text-link" href={`/${lang}/about/`}>
           {ja ? 'D-Appsについて' : 'About D-Apps'}
-          <span aria-hidden="true">↗</span>
+          <span aria-hidden="true">→</span>
         </a>
       </div>
     </section>

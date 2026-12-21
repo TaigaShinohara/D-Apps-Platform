@@ -7,23 +7,19 @@
     display: flex;
     flex-direction: column;
     min-inline-size: 0;
-    padding: 9px;
     border: 1px solid var(--line);
-    border-radius: 22px;
+    border-radius: var(--surface-radius);
     background: #fff;
-    box-shadow: 0 4px 18px rgb(27 24 58 / 4%);
-    transition:
-      box-shadow 180ms ease,
-      border-color 180ms ease;
+    transition: border-color 150ms ease;
   }
 
-  .catalog-card:is(:hover, :focus-within) {
-    border-color: color-mix(in srgb, var(--art-accent) 58%, #8f96a9);
-    box-shadow: 0 13px 34px rgb(27 24 58 / 10%);
+  .catalog-card:is(:hover, :focus-within, :active) {
+    border-color: var(--art-accent);
   }
 
   .catalog-card-visual {
-    border-radius: 15px;
+    border-radius: calc(var(--surface-radius) - 1px)
+      calc(var(--surface-radius) - 1px) 0 0;
   }
 
   .catalog-card-visual :is(.app-visual, .app-visual-canvas) {
@@ -33,16 +29,6 @@
   .catalog-card-visual .app-visual-canvas {
     block-size: clamp(155px, 18vw, 218px);
     padding: 16px;
-  }
-
-  .catalog-card-visual .app-visual-canvas > img,
-  .catalog-card-visual .catalog-icon {
-    transition: transform 220ms ease;
-  }
-
-  .catalog-card:is(:hover, :focus-within)
-    :is(.app-visual-canvas > img, .catalog-icon) {
-    transform: translateY(-3px) scale(1.035);
   }
 
   .catalog-card-visual
@@ -83,7 +69,7 @@
     font-size: clamp(1.24rem, 1.05rem + 0.62vw, 1.65rem);
     line-height: 1.22;
     text-wrap: wrap;
-    padding-inline-end: 2rem;
+    inline-size: 100%;
   }
 
   .catalog-card-link {
@@ -94,34 +80,29 @@
   .catalog-card-link::before {
     position: absolute;
     inset: 0;
-    border-radius: 22px;
+    border-radius: var(--surface-radius);
     content: '';
   }
 
   .catalog-card-link::after {
-    position: absolute;
-    inset-inline-end: 16px;
-    inset-block-start: 16px;
-    display: grid;
-    place-items: center;
-    inline-size: 36px;
-    aspect-ratio: 1;
-    border: 1px solid color-mix(in srgb, var(--art-accent) 26%, transparent);
-    border-radius: 50%;
-    background: var(--art-tint);
-    color: var(--art-ink);
-    content: '↗' / '';
-    font-size: 1.05rem;
+    content: '→' / '';
+    margin-inline-start: 0.4em;
+    font-size: 0.85em;
+    color: var(--muted);
   }
 
-  .catalog-card-link:is(:hover, :focus-visible) {
+  .catalog-card-link:is(:hover, :focus-visible, :active) {
     text-decoration: underline;
   }
 
   .catalog-source {
     position: relative;
     color: var(--muted);
-    font-size: 0.83rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    min-block-size: 36px;
+    font-size: 0.875rem;
     font-weight: 650;
   }
 
@@ -141,38 +122,6 @@
     margin-block-start: 0;
   }
 
-  .catalog-card[data-brand='skills-updater'] .catalog-card-link::after {
-    content: '→' / '';
-  }
-
-  .catalog-card[data-brand='wasmdroid'] {
-    --card-accent: #266b52;
-  }
-  .catalog-card[data-brand='termux-baby'] {
-    --card-accent: #2a445c;
-  }
-  .catalog-card[data-brand='idea-horihori'] {
-    --card-accent: #9e622a;
-  }
-  .catalog-card[data-brand='yohaku-ui-design-skill'] {
-    --card-accent: #52565e;
-  }
-  .catalog-card[data-brand='pleasant-motion-skill'] {
-    --card-accent: #764898;
-  }
-  .catalog-card[data-brand='agent-friendly-app-design-skill'] {
-    --card-accent: #266680;
-  }
-  .catalog-card[data-brand='flowing-light-design-skill'] {
-    --card-accent: #944470;
-  }
-  .catalog-card[data-brand='android-new-app-setup-skill'] {
-    --card-accent: #34724e;
-  }
-  .catalog-card[data-brand='external-reason-motivation-review-skill'] {
-    --card-accent: #86562e;
-  }
-
   /* 提供終了・開発休止中は現役より一段引いて見せる */
   .catalog-card[data-availability='inactive'] .catalog-card-visual {
     filter: grayscale(0.7);
@@ -180,8 +129,5 @@
   }
   .catalog-card[data-availability='inactive'] .catalog-card-link {
     color: var(--muted);
-  }
-  .catalog-card[data-availability='inactive'] .catalog-card-link::after {
-    opacity: 0.55;
   }
 }

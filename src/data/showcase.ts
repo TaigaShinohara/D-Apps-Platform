@@ -102,8 +102,8 @@ export const projects: readonly ProjectEntry[] = [
     platform: 'macOS / Windows',
     repository: 'hyper-capslock',
     summary: {
-      ja: 'CapsLockをAI開発のコックピットに。単押し=Esc、長押し=Hyperキーとして使う、バイブコーディング特化のキー配置。',
-      en: 'Turn CapsLock into an AI-development cockpit: tap for Esc, hold for Hyper. A vibe-coding keymap for macOS and Windows.',
+      ja: 'CapsLockを短く押すとEsc、長押しするとHyperキーとして使えます。',
+      en: 'Tap CapsLock for Esc or hold it for Hyper.',
     },
   },
   {
@@ -477,8 +477,8 @@ export const skills: readonly SkillEntry[] = [
     },
     members: ['concept-driven-ux', 'experience-balance', 'independent-review'],
     summary: {
-      ja: 'アプリのコンセプトを軸に、使い方を設計し、体験のバランスや設計の整合性を点検するスキル集。',
-      en: 'Skills for designing from a product concept, balancing the experience, and running an independent review.',
+      ja: 'アプリの目的に沿って使い方を設計し、体験全体を見直します。',
+      en: 'Design and review how an app works against its original purpose.',
     },
   },
   {
@@ -490,8 +490,8 @@ export const skills: readonly SkillEntry[] = [
       en: 'Decide what a first-time user needs to learn and give each screen a single job. Build a short sequence where people can try the key action before entering the app.',
     },
     summary: {
-      ja: 'アプリの特徴を読み取り、初めて使う人が操作を覚えられるオンボーディングを設計・実装。',
-      en: 'Design and implement onboarding that teaches people how to use a mobile app.',
+      ja: '初めて使う人が操作を試せる案内を作ります。',
+      en: 'Build a hands-on introduction for new users.',
     },
   },
   {
@@ -508,8 +508,8 @@ export const skills: readonly SkillEntry[] = [
       'store_submission_ops',
     ],
     summary: {
-      ja: 'アプリストアの審査準備、掲載素材の作成、提出手順を支援する3つのスキル。',
-      en: 'Three skills for store review readiness, listing assets, and submission.',
+      ja: 'ストア掲載用の素材作りから審査への提出までを支援します。',
+      en: 'Prepare store listings and submit apps for review.',
     },
   },
   {
@@ -521,8 +521,8 @@ export const skills: readonly SkillEntry[] = [
       en: 'Give UI strings semantic keys and collect them in one translation catalog. When the original changes, update the translations for the affected strings.',
     },
     summary: {
-      ja: '翻訳文を1つのICUカタログで管理し、変更した箇所から多言語対応を進めるスキル。',
-      en: 'Keep translations in one ICU catalog and translate changed strings as the app evolves.',
+      ja: '翻訳を一か所で管理し、変更した文だけを訳します。',
+      en: 'Manage translations together and translate only what changed.',
     },
   },
   {
@@ -534,8 +534,8 @@ export const skills: readonly SkillEntry[] = [
       en: 'Combine background blur, opacity and borders to give a surface a glass finish. Use implementation recipes for web and mobile to keep text and controls legible across backgrounds.',
     },
     summary: {
-      ja: '透け感のあるUIを、さまざまなプラットフォームで設計・実装するためのスキル。',
-      en: 'Design and implement translucent glass effects across app and web platforms.',
+      ja: 'アプリやWebにガラスのような透明感を加えます。',
+      en: 'Create translucent glass effects for apps and websites.',
     },
   },
   {
@@ -546,8 +546,8 @@ export const skills: readonly SkillEntry[] = [
       en: 'Start with the decision or action a person needs to make. Keep that information up front, reveal details on demand, and let icons or controls carry meaning where they can.',
     },
     summary: {
-      ja: 'アプリの情報量を減らし、文字に頼らずアイコン・図形・操作UIで伝える。分割・折りたたみ・段階表示で、読まなくても直感的に使える設計にするスキル。',
-      en: 'A skill to reduce app information load — less text, more icons, shapes and UI, with paging, folding and progressive disclosure so apps feel intuitive without reading.',
+      ja: '画面の情報を絞り、必要なときに詳細を見せます。',
+      en: 'Simplify screens and show details on demand.',
     },
   },
   {
@@ -558,8 +558,8 @@ export const skills: readonly SkillEntry[] = [
       en: 'Define color, type and shape tokens and choose components for each screen size and state. Review details such as contrast and touch targets once the UI is implemented.',
     },
     summary: {
-      ja: 'Material Design 3・Material You・アクセシビリティに沿ったUI設計と実装を支援するスキル。',
-      en: 'A reusable skill for designing, reviewing, and implementing accessible UI with Material Design 3 and Material You.',
+      ja: 'Material Design 3で、誰もが操作しやすい画面を設計します。',
+      en: 'Design accessible interfaces with Material Design 3.',
     },
   },
   {
@@ -578,8 +578,8 @@ export const skills: readonly SkillEntry[] = [
     name: 'Yohaku UI Design',
     repository: 'yohaku-ui-design-skill',
     summary: {
-      ja: '余白を軸に、温かなグレーの地と白の面、点としての色で構成する引き算のUIデザインスキル。',
-      en: 'A subtractive UI design skill built on whitespace, warm gray ground, a single white surface, and color used only as dots.',
+      ja: '余白と白い面、小さな差し色で画面を整えます。',
+      en: 'Design with whitespace, white surfaces and small accents of color.',
     },
     detail: {
       ja: '要素を増やすのではなく削ることで、静かで柔らかなUIを設計します。背景・面・アクセントの役割を厳密に分け、視線が迷わない画面を作ります。',
@@ -590,8 +590,8 @@ export const skills: readonly SkillEntry[] = [
     name: 'Pleasant Motion',
     repository: 'pleasant-motion-skill',
     summary: {
-      ja: '意味のある動きとスプリング設計で、触っていて心地よいアニメーションを作るスキル。',
-      en: 'An AI-agent skill for meaningful animations with spring recipes, morph rules, motion tokens, and quality checks.',
+      ja: 'ばねの動きを使って操作に自然な手応えを与えます。',
+      en: 'Use spring animations to make interactions feel natural.',
     },
     detail: {
       ja: '装飾ではなく操作の理解を助ける動きを優先し、閉形式のスプリング設定、モーフルール、モーショントークン、品質ゲートを組み合わせて実装します。',
@@ -602,8 +602,8 @@ export const skills: readonly SkillEntry[] = [
     name: 'Agent-Friendly App Design',
     repository: 'agent-friendly-app-design-skill',
     summary: {
-      ja: 'AIエージェントがGUIなしで操作・検証できるアプリ（CLI・JSON・MCP）を設計するスキル。',
-      en: 'A skill for designing apps that agents can operate and verify without a GUI via CLI, JSON, stable IDs, dry-run, and MCP.',
+      ja: 'AIが画面を開かずに操作や検証ができるアプリを設計します。',
+      en: 'Design apps that AI agents can operate and test without a screen.',
     },
     detail: {
       ja: '安定したID、構造化JSON出力、dry-run、verifyコマンド、さらにその上に載せるMCPレイヤーまで含めて、エージェントが安全に扱えるアプリ構造を設計します。',
@@ -614,8 +614,8 @@ export const skills: readonly SkillEntry[] = [
     name: 'Flowing Light Design',
     repository: 'flowing-light-design-skill',
     summary: {
-      ja: '発光グラデーションでAIの状態を伝えるデザイン言語を、アプリ全体へ適用するスキル。',
-      en: 'A skill for applying a luminous gradient design language that communicates AI state across an entire app.',
+      ja: '光のグラデーションでAIの状態を伝えます。',
+      en: 'Show what AI is doing with gradients of light.',
     },
     detail: {
       ja: 'AIの待機・思考・応答といった状態を、柔らかな光のグラデーションと動きで表現し、アプリ全体の視覚表現に統一感を持たせます。',
@@ -626,8 +626,8 @@ export const skills: readonly SkillEntry[] = [
     name: 'Android New App Setup',
     repository: 'android-new-app-setup-skill',
     summary: {
-      ja: '新規Androidアプリの初期セットアップ（署名鍵・GitHub・初回ビルド・確認）を進めるスキル。',
-      en: 'A skill for initial setup of a new Android app, covering signing keys, repository setup, first build, and final checks.',
+      ja: 'Androidアプリの署名鍵やリポジトリを用意し、初回ビルドを確認します。',
+      en: 'Set up signing keys and a repository, then check the first Android build.',
     },
     detail: {
       ja: '専用署名鍵の管理、リポジトリ作成、初回ビルド、最終チェックまで、新しいAndroidアプリを立ち上げる際の初期工程を抜け漏れなく進めます。',
@@ -638,8 +638,8 @@ export const skills: readonly SkillEntry[] = [
     name: 'External Reason Motivation Review',
     repository: 'external-reason-motivation-review-skill',
     summary: {
-      ja: '「外の理由」でアプリを開くモチベーション維持ができているかを審査するスキル。',
-      en: 'A skill that reviews whether an app gives people external reasons to keep returning and using it.',
+      ja: '日常の中にアプリをまた開くきっかけがあるかを点検します。',
+      en: 'Check what prompts people to return to an app in daily life.',
     },
     detail: {
       ja: 'アプリ内の通知や連続記録に頼るのではなく、日常の出来事や外部のきっかけから自然にアプリを開きたくなる設計になっているかを点検します。',
