@@ -1,3 +1,4 @@
+import { verifyOrigin } from './verify-live.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { sha256 } from './prepare-hosting.mjs';
@@ -10,6 +11,7 @@ import {
 
 const { baseURL, close } = await startFirebasePreview();
 try {
+  await verifyOrigin(baseURL);
   const get = (path, options = {}) =>
     fetch(baseURL + path, { redirect: 'manual', ...options });
   const root = await get('/');
