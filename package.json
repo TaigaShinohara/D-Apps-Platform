@@ -17,6 +17,7 @@
     "test:e2e": "playwright test",
     "verify:release": "node scripts/verify-release.mjs",
     "verify:site": "node scripts/verify-site.mjs",
+    "verify:catalog": "node scripts/verify-catalog.mjs",
     "prepare:hosting": "node scripts/prepare-hosting.mjs",
     "verify:firebase": "node scripts/verify-firebase.mjs",
     "verify:distribution": "node scripts/verify-distribution-lock.mjs"

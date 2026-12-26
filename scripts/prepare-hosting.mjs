@@ -58,7 +58,7 @@ export async function prepareHosting({ requireSigning = false } = {}) {
   const lock = JSON.parse(
     await readFile('config/distribution-lock.json', 'utf8'),
   );
-  for (const { item, path } of readDirectDownloads()) {
+  for (const { app, item, path, policy, reportPath } of readDirectDownloads()) {
     if (manifest.revoked.includes(path)) continue;
     if (lock[path]?.sha256 !== item.sha256 || lock[path]?.bytes !== item.bytes)
       throw new Error('An immutable download record is required');
@@ -66,12 +66,14 @@ export async function prepareHosting({ requireSigning = false } = {}) {
     if (bytes.length !== item.bytes || sha256(bytes) !== item.sha256)
       throw new Error('Download integrity check failed');
     if (requireSigning) {
-      const check = JSON.parse(
-        await readFile('.artifacts/releases/verification.json', 'utf8'),
-      );
+      const check = JSON.parse(await readFile(reportPath, 'utf8'));
       const age = Date.now() - Date.parse(check.checkedAt);
       if (
         check.signing !== 'passed' ||
+        check.app !== app ||
+        check.team !== policy.team ||
+        check.identifier !== policy.identifier ||
+        check.bundle !== policy.bundle ||
         check.sha256 !== item.sha256 ||
         check.version !== item.version ||
         !Number.isFinite(age) ||

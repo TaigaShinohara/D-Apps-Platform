@@ -3,10 +3,6 @@ title: サポート
 description: アプリの使い方と、問題の報告先をご案内します。
 ---
 
-## OneClipについて
-
-まず[OneClipの使い方と既知の制限](/ja/apps/oneclip/)をご確認ください。アプリの不具合は[OneClipのGitHub Issues](https://github.com/TaigaShinohara/OneClip/issues)で確認・報告できます。
-
 ## サイトについて
 
 リンク切れや表示の問題は[D-AppsのGitHub Issues](https://github.com/TaigaShinohara/D-Apps-Platform/issues)へお知らせください。このサイトには情報を受け取るフォームを設けていません。

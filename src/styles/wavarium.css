@@ -277,7 +277,13 @@ section {
 .tank-fill {
   position: absolute;
   inset: 0;
-  width: 37.5%;
+  display: flex;
+  width: 100%;
+}
+.tank-fill span {
+  flex: 1;
+}
+.tank-fill .filled {
   background: repeating-linear-gradient(
     -45deg,
     var(--aqua) 0 14px,
@@ -293,7 +299,7 @@ section {
   }
 }
 @media (prefers-color-scheme: dark) {
-  .tank-fill {
+  .tank-fill .filled {
     background: repeating-linear-gradient(
       -45deg,
       #1d7f96 0 14px,

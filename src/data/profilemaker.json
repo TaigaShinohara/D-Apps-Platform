@@ -53,7 +53,7 @@
     }
   ],
   "updated": "2026-11-17",
-  "license": "App Store",
+  "license": "store-terms",
   "distributions": [
     {
       "kind": "store",

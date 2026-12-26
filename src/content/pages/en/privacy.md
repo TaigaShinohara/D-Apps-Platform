@@ -7,6 +7,8 @@ description: You do not need to share personal information to browse or download
 
 There are no accounts, contact forms, uploads, advertising, or visitor analytics. We do not request names or email addresses, or save visitor access logs or browsing histories in storage operated by D-Apps.
 
+Directory searches run in your browser. The site does not receive or store your search terms.
+
 We do not use cookies, localStorage, or identifiers for tracking. Language selection is part of the URL and is not saved. Images and styles are served locally, without third-party fonts or embedded videos.
 
 ## Processing needed to deliver the site

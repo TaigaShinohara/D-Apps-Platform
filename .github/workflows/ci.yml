@@ -95,6 +95,8 @@ jobs:
       - run: npm run build
       - run: npm run verify:release -- --fetch
       - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - if: matrix.project == 'chromium'
+        run: npm run verify:catalog
       - run: npx playwright test --project=${{ matrix.project }}
         env:
           PLAYWRIGHT_INCLUDE_EDGE: '1'

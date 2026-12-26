@@ -13,7 +13,9 @@ import {
   readRevocations,
 } from '../../src/lib/catalog-data.mjs';
 import { scriptIntegrity, securityHeaders } from '../../src/lib/security.mjs';
-const oneclipAvailable = readDirectDownloads().length > 0;
+const oneclipAvailable = readDirectDownloads().some(
+  ({ app }: { app: string }) => app === 'oneclip',
+);
 const canonicalOrigin = 'https://dobulab.com';
 
 for (const lang of ['ja', 'en']) {
@@ -35,7 +37,12 @@ for (const lang of ['ja', 'en']) {
     });
     await page.goto(`/${lang}/`);
     await expect(page.locator('h1')).toBeVisible();
-    await expect(page.locator('[data-filters]')).toHaveCount(0);
+    await page.locator('.header-links a[href$="/apps/"]').click();
+    await expect(page.locator('[data-app-card]')).toHaveCount(apps.length);
+    await expect(page.locator('[data-filters]')).toBeVisible();
+    await expect(page.locator('select[data-category]')).toHaveCount(
+      apps.length >= 6 ? 1 : 0,
+    );
     await page
       .getByRole('heading', { name: 'OneClip', exact: true })
       .getByRole('link')
@@ -81,6 +88,9 @@ for (const lang of ['ja', 'en']) {
     });
     for (const path of [
       `/${lang}/`,
+      `/${lang}/apps/`,
+      `/${lang}/projects/`,
+      `/${lang}/skills/`,
       ...appDetails.map((app) => `/${lang}/apps/${app.id}/`),
       ...[
         'aimeter',
@@ -199,7 +209,7 @@ test('critical navigation and download work without JavaScript', async ({
   test.skip(!oneclipAvailable, 'OneClip distribution is currently stopped');
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  await page.goto('http://127.0.0.1:4321/ja/');
+  await page.goto('http://127.0.0.1:4321/ja/apps/');
   await page
     .getByRole('heading', { name: 'OneClip', exact: true })
     .getByRole('link')
@@ -213,6 +223,7 @@ test('published external apps can be reached in both languages without JavaScrip
   browser,
   request,
 }) => {
+  test.setTimeout(90000);
   const context = await browser.newContext({
     javaScriptEnabled: false,
     viewport: { width: 320, height: 720 },
@@ -257,7 +268,7 @@ test('published external apps can be reached in both languages without JavaScrip
     },
   ];
   for (const listing of listings) {
-    await page.goto('http://127.0.0.1:4321/ja/');
+    await page.goto('http://127.0.0.1:4321/ja/apps/');
     const card = page.locator('[data-app-card]').filter({
       has: page.getByRole('heading', { name: listing.name, exact: true }),
     });
@@ -288,10 +299,11 @@ test('published external apps can be reached in both languages without JavaScrip
   }
   await context.close();
 });
-test('the homepage distinguishes development projects and public skills from app downloads', async ({
+test('the homepage links separate projects and skills directories without JS', async ({
   browser,
   request,
 }) => {
+  test.setTimeout(90000);
   const context = await browser.newContext({
     javaScriptEnabled: false,
     viewport: { width: 320, height: 720 },
@@ -301,7 +313,19 @@ test('the homepage distinguishes development projects and public skills from app
   const sitemap = await (await request.get('/sitemap.xml')).text();
   for (const lang of ['ja', 'en'] as const) {
     await page.goto(`http://127.0.0.1:4321/${lang}/`);
+    await expect(page.locator('#projects article')).toHaveCount(3);
+    await page.locator('#projects .text-link').click();
     const projects = page.locator('#projects');
+    await expect(projects.locator('a[download]')).toHaveCount(0);
+    const projectImages = await projects
+      .locator('.catalog-card-visual img')
+      .evaluateAll((images) =>
+        images.map((img) => ({
+          src: img.getAttribute('src'),
+          alt: img.getAttribute('alt'),
+        })),
+      );
+    expect(projectImages).toHaveLength(showcasedProjects.length);
     const skills = page.locator('#skills');
     await expect(projects.getByRole('heading', { level: 3 })).toHaveText([
       ...showcasedProjects.map((project) => project.name),
@@ -355,7 +379,7 @@ test('the homepage distinguishes development projects and public skills from app
         exact: true,
       })
       .click();
-    await expect(page).toHaveURL(`http://127.0.0.1:4321/${lang}/#skills`);
+    await expect(page).toHaveURL(`http://127.0.0.1:4321/${lang}/skills/`);
     await expect(skills.getByRole('heading', { level: 3 })).toHaveText([
       'Concept-driven UX',
       'Mobile Onboarding',
@@ -385,9 +409,7 @@ test('the homepage distinguishes development projects and public skills from app
       );
     }
     const icons = page.locator('.catalog-card-visual img');
-    await expect(icons).toHaveCount(
-      apps.length + showcasedProjects.length + showcasedSkills.length,
-    );
+    await expect(icons).toHaveCount(showcasedSkills.length);
     const updaterCard = skills.locator('[data-brand="skills-updater"]');
     const updaterIcon = updaterCard.locator('img');
     await expect(updaterIcon).toHaveAttribute(
@@ -402,6 +424,7 @@ test('the homepage distinguishes development projects and public skills from app
         alt: img.getAttribute('alt'),
       })),
     );
+    iconSources.push(...projectImages);
     expect(new Set(iconSources.map(({ src }) => src)).size).toBe(
       iconSources.length,
     );
@@ -442,6 +465,7 @@ test('the homepage distinguishes development projects and public skills from app
     await expect(
       page.locator('#projects a[download], #skills a[download]'),
     ).toHaveCount(0);
+    await page.locator('.header-links a[href$="/projects/"]').click();
     await projects
       .getByRole('link', { name: 'ImageCrate', exact: true })
       .click();
@@ -499,7 +523,7 @@ test('filter behavior supports six apps without network or persistence', async (
   await page.goto('/ja/');
   // The production script is tested against an isolated six-card fixture.
   await page.route('http://127.0.0.1:4321/filter-fixture', async (route) => {
-    const html = `<html lang="en"><meta charset="utf-8"><title>Filter fixture</title><div data-filters hidden><label>Category<select data-category><option value="">All</option><option value="utilities">Utilities</option></select></label><label>Platform<select data-platform><option value="">All</option><option value="macOS">macOS</option></select></label></div>${Array.from({ length: 6 }, (_, i) => `<article data-app-card data-category="${i < 3 ? 'utilities' : 'creative'}" data-platforms="${i % 2 ? 'Windows' : 'macOS'}">App ${i}</article>`).join('')}<p data-result-status role="status"></p><script src="/scripts/filter.js" integrity="${scriptIntegrity}" defer></script></html>`;
+    const html = `<html lang="en"><meta charset="utf-8"><title>Filter fixture</title><div data-filters hidden><label>Category<select data-category data-key="category"><option value="">All</option><option value="utilities">Utilities</option></select></label><label>Platform<select data-platform data-key="platforms"><option value="">All</option><option value="macOS">macOS</option></select></label></div>${Array.from({ length: 6 }, (_, i) => `<article data-entry data-app-card data-category="${i < 3 ? 'utilities' : 'creative'}" data-platforms="${i % 2 ? 'Windows' : 'macOS'}">App ${i}</article>`).join('')}<p data-result-status role="status"></p><script src="/scripts/filter.js" integrity="${scriptIntegrity}" defer></script></html>`;
     await route.fulfill({
       contentType: 'text/html',
       headers: securityHeaders,
@@ -530,9 +554,22 @@ test('revoked URLs cannot be downloaded or linked from public app pages', async 
   for (const lang of ['ja', 'en'])
     for (const path of [
       `/${lang}/`,
+      `/${lang}/apps/`,
+      `/${lang}/projects/`,
+      `/${lang}/skills/`,
       ...appDetails.map((app) => `/${lang}/apps/${app.id}/`),
     ]) {
       await page.goto(path);
+      const stopped = appDetails.find(
+        (app) =>
+          path === `/${lang}/apps/${app.id}/` && !app.distributions.length,
+      );
+      if (stopped) {
+        await expect(page.locator('[data-stopped]')).toBeVisible();
+        await expect(
+          page.locator('.steps,#get-app,a[download],.app-hero-get'),
+        ).toHaveCount(0);
+      }
       const targets = await page
         .locator('a[download]')
         .evaluateAll((links) => links.map((link) => link.getAttribute('href')));
@@ -556,8 +593,10 @@ test('shared header keeps its designed colors on project detail pages', async ({
   expect(await headerColor('/ja/projects/uroboe/')).toBe(homeColor);
   expect(await headerColor('/en/projects/uroboe/')).toBe(homeColor);
 });
-test('homepage lists inactive projects last and demoted', async ({ page }) => {
-  await page.goto('/ja/');
+test('project directory lists inactive projects last and demoted', async ({
+  page,
+}) => {
+  await page.goto('/ja/projects/');
   const cards = page.locator('#projects .catalog-card');
   await expect(cards.last()).toHaveAttribute('data-availability', 'inactive');
   await expect(cards.nth(-2)).toHaveAttribute('data-availability', 'inactive');
@@ -575,24 +614,90 @@ test('direct release bytes available for deterministic download test', async () 
     3821021,
   );
 });
+test('directory search combines criteria, clears empty results and stays local', async ({
+  page,
+}) => {
+  for (const [section, query] of [
+    ['apps', 'CHARMSHELF'],
+    ['projects', 'imagecrate'],
+    ['skills', 'skills updater'],
+  ]) {
+    await page.goto('/en/' + section + '/');
+    const input = page.getByRole('searchbox');
+    await input.fill(query);
+    await expect(page.locator('[data-entry]:visible')).toHaveCount(1);
+    if (section === 'apps') {
+      await expect(page.getByRole('status')).toHaveText('1 app');
+      await page.locator('[data-key=kind]').selectOption('web');
+      await expect(page.locator('[data-entry]:visible')).toHaveCount(0);
+    }
+    await input.fill('no-such-entry-12345');
+    await expect(page.locator('[data-entry]:visible')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Clear filters' }).click();
+    await expect(input).toBeFocused();
+    await expect(input).toHaveValue('');
+    await expect(page.locator('[data-entry]:visible')).toHaveCount(
+      section === 'apps'
+        ? apps.length
+        : section === 'skills'
+          ? showcasedSkills.length
+          : showcasedProjects.length,
+    );
+    expect(new URL(page.url()).search).toBe('');
+  }
+});
+
+test('support, license and data disclosures follow the bilingual catalog', async ({
+  request,
+}) => {
+  for (const lang of ['ja', 'en'] as const) {
+    const support = await (await request.get('/' + lang + '/support/')).text();
+    for (const app of appDetails) {
+      const path = '/' + lang + '/apps/' + app.id + '/';
+      expect(support).toContain('href="' + path + '"');
+      const contact =
+        app.supportUrl ??
+        app.distributions.find((d) => d.kind === 'store')?.url;
+      if (contact) expect(support).toContain('href="' + contact + '"');
+      const detail = await (await request.get(path)).text();
+      const license =
+        app.license === 'store-terms'
+          ? lang === 'ja'
+            ? '使用許諾契約'
+            : 'license agreement'
+          : app.license;
+      expect(detail).toContain(license);
+      const privacy = detail.indexOf('class="data-notice"');
+      expect(privacy).toBeGreaterThan(0);
+      if (app.distributions.length)
+        expect(detail.indexOf('class="download-option"')).toBeGreaterThan(
+          privacy,
+        );
+    }
+  }
+});
 
 test('catalog distinguishes internal details from external sources and keeps project status visible once', async ({
   page,
 }) => {
   for (const lang of ['ja', 'en'] as const) {
-    await page.goto('/' + lang + '/');
-    const directions = await page
-      .locator('.catalog-card-link')
-      .evaluateAll((links) =>
-        links.map((link) => getComputedStyle(link, '::after').content),
-      );
-    expect(directions.length).toBe(
-      apps.length + showcasedProjects.length + showcasedSkills.length,
-    );
-    expect(directions.every((value) => value.includes('→'))).toBe(true);
-    await expect(
-      page.locator('.catalog-source').filter({ hasNotText: '↗' }),
-    ).toHaveCount(0);
+    for (const [section, count] of [
+      ['apps', apps.length],
+      ['projects', showcasedProjects.length],
+      ['skills', showcasedSkills.length],
+    ] as const) {
+      await page.goto('/' + lang + '/' + section + '/');
+      const directions = await page
+        .locator('.catalog-card-link')
+        .evaluateAll((links) =>
+          links.map((link) => getComputedStyle(link, '::after').content),
+        );
+      expect(directions.length).toBe(count);
+      expect(directions.every((value) => value.includes('→'))).toBe(true);
+      await expect(
+        page.locator('.catalog-source').filter({ hasNotText: '↗' }),
+      ).toHaveCount(0);
+    }
     for (const id of ['mori', 'imagecrate', 'deeple']) {
       const project = showcasedProjects.find((entry) => entry.id === id)!;
       await page.goto('/' + lang + '/projects/' + id + '/');

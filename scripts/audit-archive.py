@@ -5,7 +5,7 @@ import sys
 import zipfile
 
 
-def audit(path):
+def audit(path, bundle):
     with zipfile.ZipFile(path) as archive:
         entries = archive.infolist()
         if len(entries) > 10000 or sum(i.file_size for i in entries) > 100 * 1024**2:
@@ -14,7 +14,7 @@ def audit(path):
         for entry in entries:
             name = entry.filename.rstrip("/")
             parts = name.split("/")
-            if name.casefold() in folded_names or not name or name.startswith("/") or "\\" in name or any(p in ("", ".", "..") for p in parts) or parts[0] not in ("OneClip.app", "__MACOSX"):
+            if name.casefold() in folded_names or not name or name.startswith("/") or "\\" in name or any(p in ("", ".", "..") for p in parts) or parts[0] not in (bundle, "__MACOSX"):
                 raise ValueError("Unsafe archive path")
             names.add(name)
             folded_names.add(name.casefold())
@@ -30,7 +30,7 @@ def audit(path):
                 raise ValueError("Archive writes through a symbolic link")
         for target in links.values():
             for _ in range(40):
-                if not target.startswith("OneClip.app/"):
+                if not target.startswith(bundle + "/"):
                     raise ValueError("Symbolic link escapes bundle")
                 parts = target.split("/")
                 prefix = next(("/".join(parts[:n]) for n in range(1, len(parts) + 1) if "/".join(parts[:n]) in links), None)
@@ -44,4 +44,4 @@ def audit(path):
 
 
 if __name__ == "__main__":
-    audit(sys.argv[1])
+    audit(sys.argv[1], sys.argv[2])

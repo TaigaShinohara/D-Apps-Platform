@@ -32,7 +32,7 @@ const hasPreview = app.distributions.some(
   path={`apps/${app.id}/`}
 >
   <div class="wrap detail">
-    <a class="back-link" href={`/${lang}/#apps`}>
+    <a class="back-link" href={`/${lang}/apps/`}>
       ← {ja ? 'アプリ一覧' : 'All apps'}
     </a>
     <AppHero
@@ -54,11 +54,24 @@ const hasPreview = app.distributions.some(
       }
     />
     {app.distributions.length === 0 && (
-      <p>
-        {ja
-          ? '現在、このアプリの配布を停止しています。'
-          : 'Distribution of this app is currently stopped.'}
-      </p>
+      <section data-stopped class="notice">
+        <h2>{ja ? '配布停止中' : 'Distribution suspended'}</h2>
+        <p>
+          {ja
+            ? '現在、このアプリの配布を停止しています。'
+            : 'Distribution of this app is currently stopped.'}
+        </p>
+        {app.suspension && (
+          <>
+            <time datetime={app.suspension.date}>{app.suspension.date}</time>
+            <p>{app.suspension.reason[lang]}</p>
+            <p>{app.suspension.guidance[lang]}</p>
+          </>
+        )}
+        <a href={app.supportUrl ?? `/${lang}/support/`}>
+          {ja ? '利用中の方のサポート' : 'Support for existing users'}
+        </a>
+      </section>
     )}
     <div class="detail-columns">
       <div class="detail-content">
@@ -71,20 +84,25 @@ const hasPreview = app.distributions.some(
             </li>
           ))}
         </ul>
+        {app.distributions.length > 0 && (
+          <section class="detail-section">
+            <h2>{ja ? '使い始めるには' : 'Getting started'}</h2>
+            <ol class="steps">
+              {app.instructions.map((step) => (
+                <li>{step[lang]}</li>
+              ))}
+            </ol>
+          </section>
+        )}
         <section class="detail-section">
-          <h2>{ja ? '使い始めるには' : 'Getting started'}</h2>
-          <ol class="steps">
-            {app.instructions.map((step) => (
-              <li>{step[lang]}</li>
-            ))}
-          </ol>
-        </section>
-        <section class="detail-section">
-          <h2>{ja ? '権限とデータの扱い' : 'Permissions and your data'}</h2>
-          <h3>{ja ? '必要な権限' : 'Required permission'}</h3>
-          <p>{app.permissions[lang]}</p>
-          <h3>{ja ? '保存と通信' : 'Storage and connections'}</h3>
-          <p>{app.privacy[lang]}</p>
+          <h2>{ja ? 'ライセンス' : 'License'}</h2>
+          <p>
+            {app.license === 'store-terms'
+              ? ja
+                ? 'App Storeの商品ページで使用許諾契約をご確認ください。'
+                : 'See the license agreement on the App Store listing.'
+              : app.license}
+          </p>
         </section>
         <section class="detail-section">
           <h2>{ja ? '入手前の注意点' : 'Before you install'}</h2>
@@ -99,12 +117,26 @@ const hasPreview = app.distributions.some(
         </section>
       </div>
       <aside
-        id="get-app"
+        id={app.distributions.length ? 'get-app' : 'app-info'}
         tabindex="-1"
         class="download-panel"
-        aria-label={ja ? `${app.name}の配布情報` : `Where to get ${app.name}`}
+        aria-label={
+          app.distributions.length
+            ? ja
+              ? `${app.name}の配布情報`
+              : `Where to get ${app.name}`
+            : app.name
+        }
       >
-        <h2>{ja ? '入手する' : 'Get the app'}</h2>
+        <h2>
+          {app.distributions.length
+            ? ja
+              ? '入手する'
+              : 'Get the app'
+            : ja
+              ? 'アプリ情報'
+              : 'App information'}
+        </h2>
         <p>{app.price[lang]}</p>
         <dl>
           <dt>{ja ? '対応環境' : 'Requirements'}</dt>
@@ -114,6 +146,12 @@ const hasPreview = app.distributions.some(
             <time datetime={app.updated}>{app.updated}</time>
           </dd>
         </dl>
+        <section class="data-notice">
+          <h3>{ja ? '必要な権限' : 'Required permissions'}</h3>
+          <p>{app.permissions[lang]}</p>
+          <h3>{ja ? '保存と通信' : 'Storage and connections'}</h3>
+          <p>{app.privacy[lang]}</p>
+        </section>
         {app.distributions.map((item) => (
           <div class="download-option">
             <DownloadLink app={app} item={item} lang={lang} />
@@ -170,7 +208,7 @@ const hasPreview = app.distributions.some(
             {ja ? 'アプリのソースコード' : 'App source code'} ↗
           </a>
         )}
-        {app.supportUrl && (
+        {app.distributions.length > 0 && app.supportUrl && (
           <a
             class="external-link"
             href={app.supportUrl}

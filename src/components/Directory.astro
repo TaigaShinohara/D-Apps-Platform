@@ -1,0 +1,135 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AppCard from './AppCard.astro';
+import ShowcaseSection from './ShowcaseSection.astro';
+import { apps, categories, type Locale } from '../lib/catalog';
+import { distributionKindLabel } from '../lib/distribution';
+import { projects, skills, projectStatus } from '../data/showcase';
+import { scriptIntegrity } from '../lib/security.mjs';
+import '../styles/app-artwork.css';
+import '../styles/catalog-cards.css';
+interface Props {
+  lang: Locale;
+  section: 'apps' | 'projects' | 'skills';
+}
+const { section, lang } = Astro.props;
+const ja = lang === 'ja';
+const title = {
+  apps: ja ? '配布中のアプリ' : 'Available apps',
+  projects: ja ? '開発中・過去の作品' : 'Projects in development and past work',
+  skills: ja ? 'AIエージェント向けスキル' : 'Skills for AI agents',
+}[section];
+const distributions = apps.flatMap((app) => app.distributions);
+const platforms =
+  section === 'projects'
+    ? projects.flatMap((p) => p.platform?.split(' / ') ?? [])
+    : distributions.map((d) => d.platform);
+const all = ja ? 'すべて' : 'All';
+const search = ja ? '名前や用途で検索' : 'Search by name or purpose';
+---
+
+<Layout
+  lang={lang}
+  title={title}
+  description={title + ' · ' + search}
+  path={section + '/'}
+>
+  <div class="directory wrap">
+    <h1 id="content" tabindex="-1">
+      {title}
+    </h1>
+    {section === 'projects' && (
+      <a class="text-link" href="/wavarium/" hreflang="ja">
+        {ja
+          ? '音楽プロジェクト WAV/ARIUM'
+          : 'Music project WAV/ARIUM (Japanese)'}{' '}
+        →
+      </a>
+    )}
+    <div class="filters" data-filters hidden>
+      <label for="catalog-search">
+        {search}
+        <input type="search" id="catalog-search" autocomplete="off" />
+      </label>
+      {section === 'apps' && apps.length >= 6 && (
+        <label>
+          {ja ? 'カテゴリ' : 'Category'}
+          <select data-category data-key="category">
+            <option value="">{all}</option>
+            {[...new Set(apps.map((a) => a.category))].map((key) => (
+              <option value={key}>{categories[key][lang]}</option>
+            ))}
+          </select>
+        </label>
+      )}
+      {section !== 'skills' && (
+        <label>
+          {ja ? '対応環境' : 'Platform'}
+          <select data-key="platforms" data-platform>
+            <option value="">{all}</option>
+            {[...new Set(platforms)].sort().map((p) => (
+              <option>{p}</option>
+            ))}
+          </select>
+        </label>
+      )}
+      {section === 'apps' && (
+        <label>
+          {ja ? '配布方法' : 'Distribution'}
+          <select data-key="kind">
+            <option value="">{all}</option>
+            {[
+              ...new Map(
+                distributions.map((d) => [
+                  d.kind,
+                  distributionKindLabel(d, lang),
+                ]),
+              ),
+            ].map(([key, label]) => (
+              <option value={key}>{label}</option>
+            ))}
+          </select>
+        </label>
+      )}
+      {section === 'projects' && (
+        <label>
+          {ja ? '公開状況' : 'Availability'}
+          <select data-key="status">
+            <option value="">{all}</option>
+            {[...new Set(projects.map((p) => projectStatus(p, lang)))].map(
+              (status) => (
+                <option>{status}</option>
+              ),
+            )}
+          </select>
+        </label>
+      )}
+      <button type="button" class="button" data-reset>
+        {ja ? '条件を解除' : 'Clear filters'}
+      </button>
+    </div>
+    <p data-result-status role="status"></p>
+  </div>
+  {section === 'apps' ? (
+    <section class="wrap showcase" aria-label={title}>
+      <div class="app-grid">
+        {apps.map((app) => (
+          <AppCard app={app} lang={lang} />
+        ))}
+      </div>
+    </section>
+  ) : (
+    <ShowcaseSection
+      lang={lang}
+      id={section}
+      items={section === 'skills' ? skills : projects}
+      title={ja ? '一覧' : 'All entries'}
+    />
+  )}
+  <script
+    is:inline
+    src="/scripts/filter.js"
+    integrity={scriptIntegrity}
+    defer
+  ></script>
+</Layout>

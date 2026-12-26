@@ -29,9 +29,13 @@ with zipfile.ZipFile(sys.argv[1], 'w') as z:
       { encoding: 'utf8' },
     );
     assert.equal(create.status, 0, create.stderr);
-    return spawnSync('python3', ['scripts/audit-archive.py', path], {
-      encoding: 'utf8',
-    });
+    return spawnSync(
+      'python3',
+      ['scripts/audit-archive.py', path, 'OneClip.app'],
+      {
+        encoding: 'utf8',
+      },
+    );
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }

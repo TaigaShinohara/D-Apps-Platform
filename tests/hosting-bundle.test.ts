@@ -22,6 +22,9 @@ test('bundle refuses tampered/unsigned files and revocation works without the up
   const bytes = Buffer.from('synthetic binary, never distributed');
   const item = {
     kind: 'direct',
+    platform: 'macOS',
+    source:
+      'https://github.com/TaigaShinohara/OneClip/releases/download/v1.0.1/OneClip-1.0.1.zip',
     version: '1.0.1',
     filename: 'OneClip-1.0.1.zip',
     bytes: bytes.length,
@@ -42,6 +45,10 @@ test('bundle refuses tampered/unsigned files and revocation works without the up
       '.artifacts/releases',
     ])
       await mkdir(join(root, directory), { recursive: true });
+    await writeFile(
+      join(root, 'config/release-policies.json'),
+      await readFile('config/release-policies.json'),
+    );
     await writeFile(join(root, 'dist/404.html'), 'not found');
     await writeFile(
       join(root, 'src/data/oneclip.json'),
@@ -90,7 +97,9 @@ test('bundle refuses tampered/unsigned files and revocation works without the up
       { cwd: root, stdio: 'pipe' },
     );
     await assert.rejects(
-      access(join(root, '.artifacts/releases/verification.json')),
+      access(
+        join(root, '.artifacts/releases/OneClip-1.0.1.zip.verification.json'),
+      ),
     );
     run(true);
     await assert.rejects(access(join(root, '.artifacts/hosting/public', path)));
@@ -98,6 +107,94 @@ test('bundle refuses tampered/unsigned files and revocation works without the up
       await readFile(join(root, '.artifacts/hosting/public/404.html'), 'utf8'),
       'not found',
     );
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test('each active macOS release needs its own policy, bytes and signing report', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'd-apps-multiple-'));
+  const json = (path: string, value: unknown) =>
+    writeFile(join(root, path), JSON.stringify(value));
+  const run = (script: string, ...args: string[]) =>
+    execFileSync(
+      process.execPath,
+      [resolve('scripts/' + script + '.mjs'), ...args],
+      { cwd: root, stdio: 'pipe' },
+    );
+  try {
+    for (const path of [
+      'config',
+      'dist',
+      'src/data',
+      'infra/generated',
+      '.artifacts/releases',
+    ])
+      await mkdir(join(root, path), { recursive: true });
+    await json('infra/generated/manifest.json', { revoked: [] });
+    await json('config/revoked-downloads.json', []);
+    const lock: Record<string, unknown> = {};
+    const policies: Record<string, unknown> = {};
+    for (const app of ['first', 'second']) {
+      const filename = app + '.zip',
+        path = '/downloads/' + app + '/1.0.0/' + filename;
+      const bytes = Buffer.from('fixture-' + app);
+      await writeFile(join(root, '.artifacts/releases', filename), bytes);
+      const record = { bytes: bytes.length, sha256: sha256(bytes) };
+      lock[path] = record;
+      policies[path] = {
+        repository: app,
+        bundle: app + '.app',
+        identifier: 'test.' + app,
+        team: 'TESTTEAM01',
+      };
+      await json('src/data/' + app + '.json', {
+        id: app,
+        distributions: [
+          {
+            kind: 'direct',
+            platform: 'macOS',
+            version: '1.0.0',
+            filename,
+            ...record,
+            source:
+              'https://github.com/TaigaShinohara/' +
+              app +
+              '/releases/download/v1.0.0/' +
+              filename,
+          },
+        ],
+      });
+    }
+    await json('config/distribution-lock.json', lock);
+    await json('config/release-policies.json', {});
+    assert.throws(() => run('verify-release'), /release policy/);
+    await json('config/release-policies.json', policies);
+    run('verify-release');
+    run('prepare-hosting');
+    for (const app of ['first', 'second']) {
+      const reportPath =
+        '.artifacts/releases/' + app + '.zip.verification.json';
+      const report = JSON.parse(await readFile(join(root, reportPath), 'utf8'));
+      assert.equal(report.app, app);
+      assert.equal(report.signing, 'not-checked');
+      assert.throws(
+        () => run('prepare-hosting', '--require-signing'),
+        /signing verification/,
+      );
+      await json(reportPath, {
+        ...report,
+        signing: 'passed',
+        team: 'TESTTEAM01',
+        identifier: 'test.' + app,
+        bundle: app + '.app',
+      });
+    }
+    run('prepare-hosting', '--require-signing');
+    for (const path of Object.keys(lock))
+      await access(join(root, '.artifacts/hosting/public', path));
+    await writeFile(join(root, '.artifacts/releases/second.zip'), 'invalid');
+    assert.throws(() => run('verify-release'), /integrity mismatch/);
   } finally {
     await rm(root, { recursive: true, force: true });
   }
