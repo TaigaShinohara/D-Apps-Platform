@@ -1,7 +1,7 @@
 import { readFile, rename, writeFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { GoogleAuth } from 'google-auth-library';
-import { prepareHosting } from './prepare-hosting.mjs';
+import { prepareHosting, readVerifiedFiles } from './prepare-hosting.mjs';
 import {
   apiOrigin,
   stageVersion,
@@ -42,9 +42,7 @@ if (!process.env.GOOGLE_APPLICATION_CREDENTIALS)
     'Explicit short-lived Google credential configuration is required; no default project or key is selected',
   );
 const hashes = await prepareHosting({ requireSigning: true });
-const files = {};
-for (const path of Object.keys(hashes))
-  files[path] = await readFile('.artifacts/hosting/public' + path);
+const files = await readVerifiedFiles(hashes);
 const config = JSON.parse(
   await readFile('infra/generated/firebase-serving.json', 'utf8'),
 );

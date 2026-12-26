@@ -1,4 +1,12 @@
-import { readFile, mkdir, writeFile, rename, stat, rm } from 'node:fs/promises';
+import {
+  readFile,
+  mkdir,
+  mkdtemp,
+  writeFile,
+  rename,
+  stat,
+  rm,
+} from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
@@ -12,6 +20,8 @@ if (!downloads.length) {
 for (const { app, item, policy, reportPath } of downloads) {
   const directory = '.artifacts/releases';
   const target = join(directory, item.filename);
+  // An interrupted recheck must not leave a previous approval in use.
+  await rm(reportPath, { force: true });
   await mkdir(directory, { recursive: true });
   if (process.argv.includes('--fetch')) {
     let url = item.source;
@@ -20,6 +30,9 @@ for (const { app, item, policy, reportPath } of downloads) {
       const parsed = new URL(url);
       if (
         parsed.protocol !== 'https:' ||
+        parsed.username ||
+        parsed.password ||
+        parsed.port ||
         ![
           'github.com',
           'release-assets.githubusercontent.com',
@@ -32,7 +45,10 @@ for (const { app, item, policy, reportPath } of downloads) {
         signal: AbortSignal.timeout(60000),
       });
       if ([301, 302, 303, 307, 308].includes(response.status)) {
-        url = new URL(response.headers.get('location'), url).href;
+        const location = response.headers.get('location');
+        await response.body?.cancel();
+        if (!location) throw new Error('Missing release redirect destination');
+        url = new URL(location, url).href;
         continue;
       }
       break;
@@ -78,40 +94,42 @@ for (const { app, item, policy, reportPath } of downloads) {
       return result.stdout + result.stderr;
     };
     check('python3', ['scripts/audit-archive.py', target, policy.bundle]);
-    const extracted = join(directory, 'verified-' + hash.slice(0, 12));
-    await mkdir(extracted, { recursive: true });
-    check('ditto', ['-x', '-k', target, extracted]);
-    const bundle = join(extracted, policy.bundle);
-    check('codesign', [
-      '--verify',
-      '--deep',
-      '--strict',
-      '--verbose=2',
-      bundle,
-    ]);
-    const signature = check('codesign', ['-dv', '--verbose=4', bundle]);
-    if (
-      !signature.includes('Authority=Developer ID Application:') ||
-      !signature.split(/\r?\n/).includes('Identifier=' + policy.identifier) ||
-      !signature.split(/\r?\n/).includes('TeamIdentifier=' + policy.team)
-    )
-      throw new Error(
-        'Unexpected signing identity; inspect publisher before accepting',
-      );
-    const gatekeeper = check('spctl', [
-      '--assess',
-      '--type',
-      'execute',
-      '--verbose=2',
-      bundle,
-    ]);
-    check('xcrun', ['stapler', 'validate', bundle]);
-    report.signing = 'passed';
-    report.team = policy.team;
-    report.identifier = policy.identifier;
-    report.bundle = policy.bundle;
-    report.gatekeeper = gatekeeper.trim();
-    await rm(extracted, { recursive: true });
+    const extracted = await mkdtemp(join(directory, 'verified-'));
+    try {
+      check('ditto', ['-x', '-k', target, extracted]);
+      const bundle = join(extracted, policy.bundle);
+      check('codesign', [
+        '--verify',
+        '--deep',
+        '--strict',
+        '--verbose=2',
+        bundle,
+      ]);
+      const signature = check('codesign', ['-dv', '--verbose=4', bundle]);
+      if (
+        !signature.includes('Authority=Developer ID Application:') ||
+        !signature.split(/\r?\n/).includes('Identifier=' + policy.identifier) ||
+        !signature.split(/\r?\n/).includes('TeamIdentifier=' + policy.team)
+      )
+        throw new Error(
+          'Unexpected signing identity; inspect publisher before accepting',
+        );
+      const gatekeeper = check('spctl', [
+        '--assess',
+        '--type',
+        'execute',
+        '--verbose=2',
+        bundle,
+      ]);
+      check('xcrun', ['stapler', 'validate', bundle]);
+      report.signing = 'passed';
+      report.team = policy.team;
+      report.identifier = policy.identifier;
+      report.bundle = policy.bundle;
+      report.gatekeeper = gatekeeper.trim();
+    } finally {
+      await rm(extracted, { recursive: true, force: true });
+    }
   }
   await writeFile(reportPath, JSON.stringify(report, null, 2) + '\n');
   console.log(JSON.stringify(report, null, 2));

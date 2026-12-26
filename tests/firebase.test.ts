@@ -47,7 +47,11 @@ test('staging uploads gzip bytes, reads back finalized files/config, and never p
     if (method === 'GET' && path === version) return remote;
     if (method === 'GET' && path.includes('/files?'))
       return {
-        files: Object.entries(hashes).map(([path, hash]) => ({ path, hash })),
+        files: Object.entries(hashes).map(([path, hash]) => ({
+          path,
+          hash,
+          status: 'ACTIVE',
+        })),
       };
     assert.equal(data.status, 'FINALIZED');
     return { status: 'FINALIZED' };
@@ -139,8 +143,14 @@ function fakeRelease({
     if (path.includes('/files?'))
       return {
         files: [
-          ...Object.entries(hashes).map(([path, hash]) => ({ path, hash })),
-          ...(extraFile ? [{ path: '/secret', hash: 'bad' }] : []),
+          ...Object.entries(hashes).map(([path, hash]) => ({
+            path,
+            hash,
+            status: 'ACTIVE',
+          })),
+          ...(extraFile
+            ? [{ path: '/secret', hash: 'bad', status: 'ACTIVE' }]
+            : []),
         ],
       };
     if (method === 'POST') {
@@ -314,7 +324,11 @@ test('verification records only the two known Firebase-managed routes across pag
       if (path === version) return remote;
       if (path.includes('pageToken=next')) return { files: managed };
       return {
-        files: Object.entries(hashes).map(([path, hash]) => ({ path, hash })),
+        files: Object.entries(hashes).map(([path, hash]) => ({
+          path,
+          hash,
+          status: 'ACTIVE',
+        })),
         nextPageToken: 'next',
       };
     },
@@ -330,7 +344,11 @@ test('verification records only the two known Firebase-managed routes across pag
   );
 });
 test('verification still rejects unknown reserved paths, duplicate and invalid managed entries, and altered app hashes', async () => {
-  const base = Object.entries(hashes).map(([path, hash]) => ({ path, hash }));
+  const base = Object.entries(hashes).map(([path, hash]) => ({
+    path,
+    hash,
+    status: 'ACTIVE',
+  }));
   const managed = {
     path: '/__/firebase/init.js',
     hash: 'b'.repeat(64),
@@ -341,6 +359,8 @@ test('verification still rejects unknown reserved paths, duplicate and invalid m
     [...base, managed, managed],
     [...base, { ...managed, hash: 'invalid' }],
     [...base, { ...managed, status: 'NOT_UPLOADED' }],
+    base.map((f) => ({ ...f, status: 'NOT_UPLOADED' })),
+    base.map((f) => ({ ...f, status: undefined })),
     base.map((f) => ({ ...f, hash: 'c'.repeat(64) })),
   ]) {
     await assert.rejects(
