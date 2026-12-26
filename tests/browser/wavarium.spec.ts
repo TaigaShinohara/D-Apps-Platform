@@ -123,8 +123,8 @@ test('both catalogs link to WAV/ARIUM and the page can be read without JavaScrip
         hasText: lang === 'ja' ? '作品' : 'Projects',
       });
       await projects.click();
-      await expect(page).toHaveURL(`${hosting.baseURL}/${lang}/#projects`);
-      await expect(page.locator('#projects h2')).toBeInViewport();
+      await expect(page).toHaveURL(`${hosting.baseURL}/${lang}/projects/`);
+      await expect(page.locator('h1')).toBeInViewport();
       await page.getByRole('link', { name: /WAV\/ARIUM/ }).click();
       await expect(page).toHaveURL(hosting.baseURL + '/wavarium/');
       await expect(page.getByRole('heading', { level: 1 })).toContainText(

@@ -46,15 +46,37 @@ export function readDirectDownloads() {
         path: `/downloads/${app.id}/${item.version}/${item.filename}`,
       })),
   );
-  if (
-    downloads.length > 1 ||
-    downloads.some(
-      ({ app, item }) =>
-        app !== 'oneclip' || item.filename !== 'OneClip-1.0.1.zip',
+
+  const policies = JSON.parse(
+    readFileSync('config/release-policies.json', 'utf8'),
+  );
+  const filenames = new Set();
+  return downloads.map((download) => {
+    const { app, item, path } = download;
+    const policy = policies[path];
+    if (
+      !policy ||
+      !/^[a-z][a-z0-9-]*$/.test(app) ||
+      !/^\d+\.\d+\.\d+$/.test(item.version) ||
+      !/^[A-Za-z0-9][A-Za-z0-9._-]*\.zip$/.test(item.filename) ||
+      item.platform !== 'macOS' ||
+      !/^[A-Za-z0-9][\w.-]*$/.test(policy.repository ?? '') ||
+      !/^[A-Za-z0-9][A-Za-z0-9 ._-]*\.app$/.test(policy.bundle ?? '') ||
+      !/^[\w.-]+$/.test(policy.identifier ?? '') ||
+      !/^[A-Z0-9]{10}$/.test(policy.team ?? '') ||
+      item.source !==
+        `https://github.com/TaigaShinohara/${policy.repository}/releases/download/v${item.version}/${item.filename}`
     )
-  )
-    throw new Error(
-      'Add and verify a release policy before enabling a new direct download.',
-    );
-  return downloads;
+      throw new Error('Missing or invalid macOS release policy: ' + path);
+    // Local previews and release fetches share a flat directory, also on macOS.
+    const name = item.filename.toLowerCase();
+    if (filenames.has(name))
+      throw new Error('Duplicate release filename: ' + name);
+    filenames.add(name);
+    return {
+      ...download,
+      policy,
+      reportPath: `.artifacts/releases/${item.filename}.verification.json`,
+    };
+  });
 }

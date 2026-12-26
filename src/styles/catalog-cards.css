@@ -108,7 +108,7 @@
     border-radius: 50%;
     background: var(--art-tint);
     color: var(--art-ink);
-    content: '↗' / '';
+    content: '→' / '';
     font-size: 1.05rem;
   }
 
@@ -137,9 +137,5 @@
 
   .catalog-card[data-brand='skills-updater'] .catalog-source {
     margin-block-start: 0;
-  }
-
-  .catalog-card[data-brand='skills-updater'] .catalog-card-link::after {
-    content: '→' / '';
   }
 }

@@ -22,6 +22,11 @@ const sources = [
   class="catalog-card"
   data-brand={app.id}
   data-app-card
+  data-entry
+  data-search={app.description[lang]}
+  data-offers={JSON.stringify(
+    app.distributions.map(({ platform, kind }) => ({ platform, kind })),
+  )}
   data-category={app.category}
   data-platforms={platforms.join(',')}
 >

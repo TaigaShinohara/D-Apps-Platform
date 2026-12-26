@@ -74,7 +74,7 @@ Local verification uses Firebase's official static engine, `superstatic`, with t
 
 ## Stop, update and recover
 
-For a new version, append its URL/hash/size to the distribution lock and update release validation for that formal artifact. CI rejects changes/removal of existing lock entries and removal of prior revocations relative to the base commit. Hosting has no former S3 conditional-write policy: repository review and byte checks enforce URL immutability.
+For a new version, append its URL/hash/size to the distribution lock and add the exact download path to `config/release-policies.json`. Each active macOS ZIP needs a distinct filename and a reviewed repository, bundle name, identifier and team. The verifier writes `.artifacts/releases/<filename>.verification.json` per ZIP. The hosting step checks each report against its policy and file. CI rejects changes/removal of existing lock entries and removal of prior revocations relative to the base commit. Hosting has no former S3 conditional-write policy: repository review and byte checks enforce URL immutability.
 
 For an incident, append the affected path to the revocation list and rebuild, stage and publish. A revoked ZIP is excluded from the links, verification and bundle, so an unavailable upstream ZIP does not block publication. An app with no remaining downloads keeps its detail and support pages with a stopped-distribution notice. New releases invalidate the Hosting CDN. Verify **404** for GET, HEAD and Range requests on the canonical and both Firebase hostnames, and follow the `www` redirect to verify the same result. Files already downloaded cannot be recalled. See [Hosting cache behavior](https://firebase.google.com/docs/hosting/manage-cache).
 

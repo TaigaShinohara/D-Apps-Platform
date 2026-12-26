@@ -1,6 +1,6 @@
 ---
 import type { MarkdownInstance } from 'astro';
-import type { Locale } from '../../lib/catalog';
+import { appDetails, type Locale } from '../../lib/catalog';
 import Layout from '../../layouts/Layout.astro';
 type Document = MarkdownInstance<{ title: string; description: string }>;
 export function getStaticPaths() {
@@ -37,6 +37,7 @@ export function getStaticPaths() {
 const { document } = Astro.props as { document: Document };
 const { Content, frontmatter } = document;
 const lang = Astro.params.lang as Locale;
+const ja = lang === 'ja';
 ---
 
 <Layout
@@ -56,6 +57,45 @@ const lang = Astro.params.lang as Locale;
       {frontmatter.title}
     </h1>
     <p class="lead">{frontmatter.description}</p>
+    {Astro.params.page === 'support' && (
+      <section>
+        <h2>{ja ? 'アプリ別サポート' : 'App support'}</h2>
+        <ul>
+          {appDetails.map((app) => (
+            <li>
+              <a href={`/${lang}/apps/${app.id}/`}>{app.name}</a>
+              {app.supportUrl && (
+                <>
+                  {' '}
+                  ·{' '}
+                  <a href={app.supportUrl} rel="noopener noreferrer">
+                    {ja
+                      ? `${app.name}の問い合わせ先`
+                      : `Support for ${app.name}`}{' '}
+                    ↗
+                  </a>
+                </>
+              )}
+              {!app.supportUrl &&
+                app.distributions
+                  .filter((item) => item.kind === 'store')
+                  .map((item) => (
+                    <>
+                      {' '}
+                      ·{' '}
+                      <a href={item.url} rel="noopener noreferrer">
+                        {ja
+                          ? 'ストアでサポート先を確認'
+                          : 'Find support on the store'}{' '}
+                        ↗
+                      </a>
+                    </>
+                  ))}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
     <Content />
   </article>
 </Layout>

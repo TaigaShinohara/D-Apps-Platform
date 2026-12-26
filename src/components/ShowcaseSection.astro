@@ -9,6 +9,7 @@ import AppVisual from './AppVisual.astro';
 
 interface Props {
   id: 'projects' | 'skills';
+  preview?: boolean;
   title: string;
   items: readonly (SkillEntry | ProjectEntry)[];
   lang: Locale;
@@ -21,13 +22,27 @@ const ja = lang === 'ja';
 <section id={id} class="showcase wrap" aria-labelledby={`${id}-heading`}>
   <div class="section-heading">
     <h2 id={`${id}-heading`}>{title}</h2>
+    {Astro.props.preview && (
+      <a class="text-link" href={`/${lang}/${id}/`}>
+        {ja ? 'すべて見る' : 'View all'} →
+      </a>
+    )}
   </div>
   <div class:list={['app-grid', { 'skill-grid': id === 'skills' }]}>
     {items.map((item) => {
       const project = 'id' in item;
       const brand = project ? item.id : item.repository;
       return (
-        <article class="catalog-card" data-brand={brand}>
+        <article
+          data-entry
+          data-platforms={
+            project ? item.platform?.split(' / ').join(',') : undefined
+          }
+          data-status={project ? projectStatus(item, lang) : undefined}
+          data-search={item.detail[lang]}
+          class="catalog-card"
+          data-brand={brand}
+        >
           <div class="catalog-card-visual">
             <AppVisual id={brand} name={item.name} lang={lang} compact />
           </div>

@@ -5,6 +5,11 @@ import stageArtwork from '../assets/wavarium/stage.webp';
 import { wavariumCsp, wavariumIntegrity } from '../lib/security.mjs';
 import '../styles/wavarium.css';
 
+import { roadmap } from '../data/roadmap';
+const tasks = roadmap.flatMap((p) => p.tasks);
+const done = tasks.filter((t) => t.state === 'ok').length;
+const doing = tasks.filter((t) => t.state === 'doing').length;
+const total = tasks.length;
 const canonical = new URL('/wavarium/', Astro.site);
 ---
 
@@ -90,28 +95,32 @@ const canonical = new URL('/wavarium/', Astro.site);
             <div class="meter">
               <div class="meter-top">
                 <span class="big">
-                  6 <small>/ 16 タスク完了</small>
+                  {done} <small>/ {total} タスク完了</small>
                 </span>
                 <span class="stamp now">いまは「曲を整える」フェーズ</span>
               </div>
               <div
                 class="tank"
                 role="img"
-                aria-label="進捗 16タスク中6つ完了、約38パーセント"
+                aria-label={`進捗 ${total}タスク中${done}つ完了、約${Math.round((100 * done) / total)}パーセント`}
               >
-                <div class="tank-fill" id="tankFill"></div>
+                <div class="tank-fill" id="tankFill">
+                  {tasks.map((_, i) => (
+                    <span class:list={{ filled: i < done }} />
+                  ))}
+                </div>
               </div>
               <div class="meter-nums">
                 <div class="chipstat">
-                  <b>6</b>
+                  <b>{done}</b>
                   <span>済んだ</span>
                 </div>
                 <div class="chipstat">
-                  <b>4</b>
+                  <b>{doing}</b>
                   <span>進行中</span>
                 </div>
                 <div class="chipstat">
-                  <b>6</b>
+                  <b>{total - done - doing}</b>
                   <span>待ち・保留</span>
                 </div>
                 <div class="chipstat">
@@ -159,390 +168,81 @@ const canonical = new URL('/wavarium/', Astro.site);
             </div>
 
             <ol class="road" id="road">
-              <li class="phase" data-status="done">
-                <span class="phase-dot" aria-hidden="true">
-                  ✓
-                </span>
-                <div class="phase-card">
-                  <div class="phase-main">
-                    <div class="phase-kicker">
-                      <span class="stamp done">済</span>
-                      <span class="who">STEP 1 ・ 旗を立てる</span>
-                    </div>
-                    <h3>集団の名前と顔ぶれが決まった</h3>
-                    <p>
-                      supercell型の音楽集団として出発。名前は読みやすさ重視で「わゔありうむ」と読める表記に。
-                    </p>
-                    <ul class="tasklist">
-                      <li>
-                        <span class="mark ok">✓</span>
-                        <span>
-                          集団名 <b>WAV/ARIUM</b> で確定
-                          <small>
-                            wav +
-                            aquarium（水槽）。ジャケットの真ん中に置ける字面。
-                          </small>
+              {roadmap.map((phase, index) => (
+                <li class="phase" data-status={phase.status}>
+                  <span class="phase-dot" aria-hidden="true">
+                    {phase.symbol}
+                  </span>
+                  <div class="phase-card">
+                    <div class="phase-main">
+                      <div class="phase-kicker">
+                        <span class={`stamp ${phase.stamp}`}>
+                          {phase.label}
                         </span>
-                      </li>
-                      <li>
-                        <span class="mark ok">✓</span>
-                        <span>
-                          所属 <b>13組</b> のラインナップ確定
-                          <small>
-                            水槽に放流するつもりで数を出し、そこから絞ってこの13組に。
-                          </small>
+                        <span class="who">
+                          STEP {index + 1} ・ {phase.step}
                         </span>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </li>
-
-              <li class="phase" data-status="done">
-                <span class="phase-dot" aria-hidden="true">
-                  ✓
-                </span>
-                <div class="phase-card">
-                  <div class="phase-main">
-                    <div class="phase-kicker">
-                      <span class="stamp done">済</span>
-                      <span class="who">STEP 2 ・ デビュー曲</span>
-                    </div>
-                    <h3>デビューの顔が決まった</h3>
-                    <p>
-                      先陣を切るのは、主宰が自分で足した名前のユニット。歌詞も主宰の手書きです。
-                    </p>
-                    <ul class="tasklist">
-                      <li>
-                        <span class="mark ok">✓</span>
-                        <span>
-                          デビューユニットは <b>再帰的自己改善</b>
-                          <small>AIと作る集団の旗印になるユニット。</small>
-                        </span>
-                      </li>
-                      <li>
-                        <span class="mark ok">✓</span>
-                        <span>
-                          <b>デビュー曲が決定</b>
-                          <small>
-                            ボイスメモの歌声から生まれた1曲。この曲でデビューします。
-                          </small>
-                        </span>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </li>
-
-              <li class="phase" data-status="done">
-                <span class="phase-dot" aria-hidden="true">
-                  ✓
-                </span>
-                <div class="phase-card">
-                  <div class="phase-main">
-                    <div class="phase-kicker">
-                      <span class="stamp done">済</span>
-                      <span class="who">STEP 3 ・ 配信の作戦</span>
-                    </div>
-                    <h3>配信先は DistroKid に決定</h3>
-                    <p>
-                      「AIが認められている中で一番安く、レーベル名（看板）も付けられる」が決め手でした。
-                    </p>
-                    <ul class="tasklist">
-                      <li>
-                        <span class="mark ok">✓</span>
-                        <span>
-                          配信先は
-                          <b>DistroKid / Musician Plus</b> プラン
-                          <small>看板つき・最安の条件を全部満たす1社。</small>
-                        </span>
-                      </li>
-                      <li>
-                        <span class="mark ok">✓</span>
-                        <span>
-                          アカウントの<b>準備まで完了</b>
-                          <small>
-                            登録メール設定とパスワードの保管まで済み。支払いの手前で止めてあります。
-                          </small>
-                        </span>
-                      </li>
-                    </ul>
-                  </div>
-                  <details>
-                    <summary class="phase-toggle">
-                      くわしく{' '}
-                      <span class="chev" aria-hidden="true">
-                        ▾
-                      </span>
-                    </summary>
-                    <div class="phase-detail">
-                      <div class="memo">
-                        <b>なぜ支払いがまだなの？</b>
-                        <br />
-                        作戦変更があったためです。先に YouTube で MV
-                        を出して認知を広げ、伸びてきたタイミングで各種サブスク配信を始めることにしました。支払いと配信登録は、その合図が来てから再開します。
+                        {phase.note && <span class="who">{phase.note}</span>}
                       </div>
+                      <h3>{phase.title}</h3>
+                      <p>{phase.description}</p>
+                      {phase.tasks.length > 0 && (
+                        <ul class="tasklist">
+                          {phase.tasks.map((task) => (
+                            <li>
+                              <span class={`mark ${task.state}`}>
+                                {task.state === 'ok'
+                                  ? '✓'
+                                  : task.state === 'doing'
+                                    ? '…'
+                                    : '・'}
+                              </span>
+                              <span>
+                                {task.title
+                                  .split('**')
+                                  .map((part, i) =>
+                                    i % 2 ? <b>{part}</b> : part,
+                                  )}
+                                {task.note && <small>{task.note}</small>}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </div>
-                  </details>
-                </div>
-              </li>
-
-              <li class="phase" data-status="now">
-                <span class="phase-dot" aria-hidden="true">
-                  ●
-                </span>
-                <div class="phase-card">
-                  <div class="phase-main">
-                    <div class="phase-kicker">
-                      <span class="stamp now">いまここ</span>
-                      <span class="who">STEP 4 ・ 曲を整える</span>
-                      <span class="who">選別：主宰担当</span>
-                    </div>
-                    <h3>曲の選別と、気になる部分の調整</h3>
-                    <p>
-                      ダウンロードする曲の選別は主宰が自分でやると決めました。あわせて「読み方が変」「途中で終わってる」曲の直し方も整理済みです（下の直し方メモへ）。
-                    </p>
-                    <ul class="tasklist">
-                      <li>
-                        <span class="mark doing">…</span>
-                        <span>
-                          ダウンロード曲の<b>選別</b>
-                          <small>
-                            主宰が自分の耳で選んでいる最中。パソパソは口を出しません。
-                          </small>
-                        </span>
-                      </li>
-                      <li>
-                        <span class="mark doing">…</span>
-                        <span>
-                          気になる曲の<b>調整</b>（読み方・途中終了・部分修正）
-                          <small>
-                            直し方は3パターンに整理済み。実際の修正作業は Suno
-                            の Pro 機能を使う場面が多いです。
-                          </small>
-                        </span>
-                      </li>
-                      <li>
-                        <span class="mark doing">…</span>
-                        <span>
-                          <b>WAV版の確保</b>
-                          <small>
-                            主宰担当。商用利用の対象は「有料プランの間にダウンロードした曲」なので、落とすタイミングが大事な作業です。
-                          </small>
-                        </span>
-                      </li>
-                    </ul>
+                    {phase.details && (
+                      <details>
+                        <summary class="phase-toggle">
+                          {phase.details.summary}{' '}
+                          <span class="chev" aria-hidden="true">
+                            ▾
+                          </span>
+                        </summary>
+                        <div class="phase-detail">
+                          {phase.details.intro && (
+                            <p class="memo-lead">{phase.details.intro}</p>
+                          )}
+                          {phase.details.steps.length > 0 && (
+                            <ol>
+                              {phase.details.steps.map((step) => (
+                                <li>{step}</li>
+                              ))}
+                            </ol>
+                          )}
+                          {phase.details.points.length > 0 && (
+                            <ul>
+                              {phase.details.points.map((point) => (
+                                <li>{point}</li>
+                              ))}
+                            </ul>
+                          )}
+                          <div class="memo">{phase.details.memo}</div>
+                        </div>
+                      </details>
+                    )}
                   </div>
-                </div>
-              </li>
-
-              <li class="phase" data-status="wait">
-                <span class="phase-dot" aria-hidden="true">
-                  ◐
-                </span>
-                <div class="phase-card">
-                  <div class="phase-main">
-                    <div class="phase-kicker">
-                      <span class="stamp wait">待ち</span>
-                      <span class="who">STEP 5 ・ 声を残す</span>
-                      <span class="who">再開手順メモあり</span>
-                    </div>
-                    <h3>Persona「再帰 Core」を作る</h3>
-                    <p>
-                      再帰的自己改善の「声」を Suno の Persona
-                      として保存し、曲ごとに使い回せるようにする作業。サインインの本人確認で止まったまま、ひと休み中です。
-                    </p>
-                    <ul class="tasklist">
-                      <li>
-                        <span class="mark todo">・</span>
-                        <span>
-                          Persona <b>「再帰 Core」</b> の作成
-                          <small>元になる曲は「昨日の僕がハモってる」。</small>
-                        </span>
-                      </li>
-                    </ul>
-                  </div>
-                  <details>
-                    <summary class="phase-toggle">
-                      再開手順をみる
-                      <span class="chev" aria-hidden="true">
-                        ▾
-                      </span>
-                    </summary>
-                    <div class="phase-detail">
-                      <p class="memo-lead">
-                        止まった場所：Suno へのサインイン（Google
-                        の2段階認証の確認待ち）。再開するときはこの順番です。
-                      </p>
-                      <ol>
-                        <li>
-                          Suno に Google 経由でサインイン（主宰のアカウント）
-                        </li>
-                        <li>
-                          ライブラリに「昨日の僕がハモってる」があるか確認
-                        </li>
-                        <li>あれば、その曲から Persona「再帰 Core」を作成</li>
-                      </ol>
-                      <div class="memo">
-                        急ぎではありません。<b>Pro を更新したあと</b>
-                        にまとめてやるのが効率的です。
-                      </div>
-                    </div>
-                  </details>
-                </div>
-              </li>
-
-              <li class="phase" data-status="wait">
-                <span class="phase-dot" aria-hidden="true">
-                  ◐
-                </span>
-                <div class="phase-card">
-                  <div class="phase-main">
-                    <div class="phase-kicker">
-                      <span class="stamp wait">待ち</span>
-                      <span class="who">STEP 6 ・ Suno Pro</span>
-                      <span class="who">11/24・11/27 チェック予定</span>
-                    </div>
-                    <h3>Suno Pro を、ブラックフライデーで安く更新</h3>
-                    <p>
-                      Pro
-                      に戻すこと自体は決定済み。いちばん安く契約するために、セール開始を待っています。
-                    </p>
-                    <ul class="tasklist">
-                      <li>
-                        <span class="mark todo">・</span>
-                        <span>
-                          <b>11/24</b> セール開始チェック
-                        </span>
-                      </li>
-                      <li>
-                        <span class="mark todo">・</span>
-                        <span>
-                          <b>11/27</b> ブラックフライデー当日に契約判断
-                        </span>
-                      </li>
-                    </ul>
-                  </div>
-                  <details>
-                    <summary class="phase-toggle">
-                      価格メモをみる
-                      <span class="chev" aria-hidden="true">
-                        ▾
-                      </span>
-                    </summary>
-                    <div class="phase-detail">
-                      <ul>
-                        <li>
-                          通常価格：月額 $10 ／ 年額 $96（月あたり
-                          $8、年額が20%お得）
-                        </li>
-                        <li>プロモコードや学割は確認できず</li>
-                        <li>
-                          昨年のブラックフライデーは年額40%オフだった実績あり
-                        </li>
-                      </ul>
-                      <div class="memo">
-                        Pro が必要な理由：曲の部分修正（Replace
-                        Section）などの調整機能と、商用利用できるダウンロードのためです。なお前の
-                        Pro は 11/15 で期限を迎えました。
-                      </div>
-                    </div>
-                  </details>
-                </div>
-              </li>
-
-              <li class="phase" data-status="now">
-                <span class="phase-dot" aria-hidden="true">
-                  ●
-                </span>
-                <div class="phase-card">
-                  <div class="phase-main">
-                    <div class="phase-kicker">
-                      <span class="stamp now">進行中</span>
-                      <span class="who">STEP 7 ・ MV</span>
-                      <span class="who">別チャットで制作</span>
-                    </div>
-                    <h3>YouTube で MV を出して、知ってもらう</h3>
-                    <p>
-                      配信の前に、まず YouTube で見つけてもらう作戦。MV
-                      制作は専用チャットで進んでいます。
-                    </p>
-                    <ul class="tasklist">
-                      <li>
-                        <span class="mark doing">…</span>
-                        <span>
-                          動画生成は <b>Google Colab</b>、つなぎは <b>Flow</b>
-                          <small>いまの主宰の制作スタックそのまま。</small>
-                        </span>
-                      </li>
-                      <li>
-                        <span class="mark todo">・</span>
-                        <span>
-                          MV が伸びてきたら、配信登録へ合図
-                          <small>
-                            この合図が DistroKid
-                            の支払い再開のトリガーになります。
-                          </small>
-                        </span>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </li>
-
-              <li class="phase" data-status="wait">
-                <span class="phase-dot" aria-hidden="true">
-                  ◐
-                </span>
-                <div class="phase-card">
-                  <div class="phase-main">
-                    <div class="phase-kicker">
-                      <span class="stamp hold">保留</span>
-                      <span class="who">STEP 8 ・ 配信登録</span>
-                      <span class="who">合図待ち</span>
-                    </div>
-                    <h3>DistroKid の支払いと、楽曲の配信登録</h3>
-                    <p>
-                      準備は支払いの手前まで終わっています。MV
-                      の伸びを見てから、主宰の合図で一気に進めます。
-                    </p>
-                    <ul class="tasklist">
-                      <li>
-                        <span class="mark todo">・</span>
-                        <span>
-                          Musician Plus の<b>支払い確定</b>
-                          （主宰の明示OKが必要）
-                        </span>
-                      </li>
-                      <li>
-                        <span class="mark todo">・</span>
-                        <span>
-                          デビュー曲の<b>アップロードと配信申請</b>
-                        </span>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </li>
-
-              <li class="phase" data-status="wait">
-                <span class="phase-dot" aria-hidden="true">
-                  ★
-                </span>
-                <div class="phase-card">
-                  <div class="phase-main">
-                    <div class="phase-kicker">
-                      <span class="stamp wait">ゴール</span>
-                      <span class="who">STEP 9 ・ DEBUT</span>
-                    </div>
-                    <h3>アーティストデビュー！</h3>
-                    <p>
-                      再帰的自己改善のデビュー曲が、Spotify や Apple Music
-                      など各種サブスクに並ぶ日。水槽の外の海へ。
-                    </p>
-                  </div>
-                </div>
-              </li>
+                </li>
+              ))}
             </ol>
             <p class="filter-status" id="filterStatus" role="status"></p>
           </section>

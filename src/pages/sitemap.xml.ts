@@ -5,6 +5,9 @@ import { projects, skills } from '../data/showcase';
 export const GET: APIRoute = ({ site }) => {
   const paths = [
     '',
+    'apps/',
+    'projects/',
+    'skills/',
     'about/',
     'privacy/',
     'safety/',

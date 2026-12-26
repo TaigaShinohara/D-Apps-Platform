@@ -52,6 +52,7 @@ jobs:
           terraform -chdir=infra/gcp init -backend=false -input=false -lockfile=readonly
           terraform -chdir=infra/gcp validate
       - run: npx playwright install --with-deps chromium firefox webkit msedge
+      - run: npm run verify:catalog
       - run: npm run test:e2e
         env:
           PLAYWRIGHT_INCLUDE_EDGE: '1'

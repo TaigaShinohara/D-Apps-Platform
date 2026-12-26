@@ -96,7 +96,10 @@ async function verifyBuiltSite() {
       assertSafeDocument(html, path);
       if (
         /<(?:iframe|form|input|textarea|style)\b|\s(?:on\w+|style)=|<script[^>]*>\s*[^\s<]/i.test(
-          html,
+          html.replace(
+            /<input type="search" id="catalog-search" autocomplete="off"\s*\/?>/g,
+            '',
+          ),
         )
       )
         throw new Error(`Unexpected active content in ${path}`);

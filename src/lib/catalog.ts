@@ -156,7 +156,11 @@ export const appSchema = z
     updated: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
     sourceUrl: httpsUrl.optional(),
     supportUrl: httpsUrl.optional(),
-    license: text,
+    license: text.refine((value) => value !== 'App Store'),
+    suspension: z
+      .object({ date: z.iso.date(), reason: bilingual, guidance: bilingual })
+      .strict()
+      .optional(),
     iconFallback: z
       .string()
       .regex(/^[A-Z]{1,2}$/)
