@@ -173,6 +173,7 @@ export async function verifyStaged({
         managedFiles[file.path] = file.hash;
         continue;
       }
+      if (file.status !== 'ACTIVE') throw new Error('Inactive Firebase file');
       actual[file.path] = file.hash;
     }
     pageToken = response.nextPageToken;

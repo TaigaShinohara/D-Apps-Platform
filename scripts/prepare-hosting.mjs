@@ -1,21 +1,38 @@
-import {
-  readFile,
-  readdir,
-  mkdir,
-  writeFile,
-  rm,
-  copyFile,
-} from 'node:fs/promises';
+import { readFile, readdir, mkdir, writeFile, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
-import { readDirectDownloads } from '../src/lib/catalog-data.mjs';
+import {
+  readDirectDownloads,
+  readRevocations,
+} from '../src/lib/catalog-data.mjs';
 
 export const sha256 = (bytes) =>
   createHash('sha256').update(bytes).digest('hex');
+export async function readVerifiedFiles(
+  hashes,
+  root = '.artifacts/hosting/public',
+) {
+  /** @type {Record<string, Buffer>} */
+  const files = {};
+  for (const [path, expected] of Object.entries(hashes)) {
+    const bytes = await readFile(join(root, path));
+    if (sha256(bytes) !== expected)
+      throw new Error('Hosting file changed after verification: ' + path);
+    files[path] = bytes;
+  }
+  return files;
+}
 export async function prepareHosting({ requireSigning = false } = {}) {
   const manifest = JSON.parse(
     await readFile('infra/generated/manifest.json', 'utf8'),
   );
+  const downloads = readDirectDownloads();
+  if (
+    JSON.stringify(manifest.revoked) !== JSON.stringify(readRevocations()) ||
+    JSON.stringify(manifest.downloads) !==
+      JSON.stringify(downloads.map((d) => d.path))
+  )
+    throw new Error('Stale distribution manifest: rebuild before staging');
   const output = '.artifacts/hosting/public';
   // Only this generated staging directory is reset; releases/credentials are separate.
   await rm(output, { recursive: true, force: true });
@@ -49,7 +66,7 @@ export async function prepareHosting({ requireSigning = false } = {}) {
           throw new Error('Only regular approved site files may be staged');
         const bytes = await readFile(join(source, entry.name));
         await mkdir(join(output, prefix), { recursive: true });
-        await copyFile(join(source, entry.name), join(output, relative));
+        await writeFile(join(output, relative), bytes);
         hashes['/' + relative] = sha256(bytes);
       }
     }
@@ -58,7 +75,7 @@ export async function prepareHosting({ requireSigning = false } = {}) {
   const lock = JSON.parse(
     await readFile('config/distribution-lock.json', 'utf8'),
   );
-  for (const { app, item, path, policy, reportPath } of readDirectDownloads()) {
+  for (const { app, item, path, policy, reportPath } of downloads) {
     if (manifest.revoked.includes(path)) continue;
     if (lock[path]?.sha256 !== item.sha256 || lock[path]?.bytes !== item.bytes)
       throw new Error('An immutable download record is required');
@@ -69,6 +86,8 @@ export async function prepareHosting({ requireSigning = false } = {}) {
       const check = JSON.parse(await readFile(reportPath, 'utf8'));
       const age = Date.now() - Date.parse(check.checkedAt);
       if (
+        check.integrity !== 'passed' ||
+        check.bytes !== item.bytes ||
         check.signing !== 'passed' ||
         check.app !== app ||
         check.team !== policy.team ||

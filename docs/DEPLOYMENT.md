@@ -47,7 +47,7 @@ Do this once after the identity change is merged. Do not run the stage or releas
 4. In GitHub, create an environment named exactly `staging` before the stage workflow runs. Limit deployments to the `main` branch. Require a reviewer, and choose the owner. These protection rules are available for this public repository without a paid plan.
 5. On the `staging` environment, set the non-secret variables `GCP_PROJECT_ID`, `FIREBASE_SITE_ID`, `GCP_WORKLOAD_IDENTITY_PROVIDER`, and `GCP_STAGER_SERVICE_ACCOUNT` from the Terraform outputs. Do not store them in git.
 6. On the existing `production` environment, keep deployment branches limited to `main` and keep a required owner reviewer. Set `GCP_RELEASER_SERVICE_ACCOUNT` from the outputs. Keep `GCP_PROJECT_ID`, `FIREBASE_SITE_ID`, and `GCP_WORKLOAD_IDENTITY_PROVIDER` there as well. Remove the retired `GCP_PUBLISHER_SERVICE_ACCOUNT` variable so a run cannot keep using the deleted account.
-7. Confirm the next stage run uses the `staging` environment and the next release run uses `production`. Both workflows refuse to continue unless the previous `main` commit is available and the `Verify site` workflow succeeded for that exact commit. Wait for that CI run to finish before starting either manual workflow.
+7. Confirm the next stage run uses the `staging` environment and the next release run uses `production`. Both workflows refuse to continue unless the previous `main` commit is available and the `Verify site` workflow succeeded for that exact commit. Wait for that CI run to finish before starting either manual workflow. Both jobs check the latest successful main push and the main branch tip again before cloud authentication. Restart from the new commit if main changes during approval or verification.
 
 ## Reviewed release sequence
 
@@ -62,7 +62,7 @@ If publication fails, read the `firebase-release-result` artifact or the workflo
 
 - `submission-unconfirmed` records the intended version and expected previous version before the publication request. Check the live release history to see whether Firebase applied it.
 - `accepted` includes Firebase's release ID. The workflow makes up to three attempts to confirm the live version by reading only. If it fails, check which version is live and record the result.
-- `confirmed` means the workflow observed the requested live version. Complete the public HTTP checks in step 4.
+- `confirmed` means the workflow observed the requested live version. Complete the public HTTP checks in step 4. The read-only verify-public job checks the catalog script integrity, response headers, active ZIP hashes and revoked URLs (GET, HEAD and Range) on all three hosts. If only that job fails, investigate the public responses and retry the failed check without repeating publication.
 
 ## Headers, caching and platform limits
 

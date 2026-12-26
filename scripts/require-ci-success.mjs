@@ -9,17 +9,28 @@ export function assertCiSucceeded(runs, sha) {
   for (const run of runs) {
     if (run?.head_sha !== sha)
       throw new Error('CI lookup returned a different commit');
-    if (run.path && run.path !== workflowPath)
+    if (run.path !== workflowPath)
       throw new Error('CI lookup returned a different workflow');
+    if (run.event !== 'push' || run.head_branch !== 'main')
+      throw new Error('A main branch push verification is required');
     if (run.status !== 'completed')
       throw new Error('CI has not finished for this commit');
-    if (typeof run.updated_at !== 'string' || !run.updated_at)
+    if (
+      typeof run.updated_at !== 'string' ||
+      !Number.isFinite(Date.parse(run.updated_at))
+    )
       throw new Error('CI run is missing its completion time');
   }
-  const latest = [...runs].sort((a, b) =>
-    b.updated_at.localeCompare(a.updated_at),
+  const latest = [...runs].sort(
+    (a, b) => Date.parse(b.updated_at) - Date.parse(a.updated_at),
   )[0];
-  if (latest.conclusion !== 'success')
+  if (
+    runs.some(
+      (run) =>
+        Date.parse(run.updated_at) === Date.parse(latest.updated_at) &&
+        run.conclusion !== 'success',
+    )
+  )
     throw new Error('CI did not succeed for this commit');
 }
 
@@ -44,6 +55,8 @@ export async function fetchCiRuns({
       `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/actions/workflows/ci.yml/runs`,
     );
     url.searchParams.set('head_sha', sha);
+    url.searchParams.set('event', 'push');
+    url.searchParams.set('branch', 'main');
     url.searchParams.set('per_page', String(pageSize));
     url.searchParams.set('page', String(page));
     const response = await fetchImpl(url, {
@@ -63,6 +76,8 @@ export async function fetchCiRuns({
     const batch = body.workflow_runs;
     if (!Array.isArray(batch))
       throw new Error('CI status lookup was incomplete');
+    if (batch.some((run) => run?.head_repository?.full_name !== repository))
+      throw new Error('Unexpected CI repository');
     runs.push(...batch);
     if (batch.length < pageSize) return runs;
   }
@@ -78,5 +93,20 @@ if (process.argv[1]?.endsWith('/require-ci-success.mjs')) {
     sha,
   });
   assertCiSucceeded(runs, sha);
+  const ref = await fetch(
+    `https://api.github.com/repos/${repository}/git/ref/heads/main`,
+    {
+      redirect: 'error',
+      signal: AbortSignal.timeout(20000),
+      headers: {
+        Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
+        Accept: 'application/vnd.github+json',
+      },
+    },
+  );
+  if (!ref.ok || (await ref.json()).object?.sha !== sha)
+    throw new Error(
+      'Cannot confirm the selected commit is still the main branch tip',
+    );
   console.log('CI succeeded for this commit.');
 }

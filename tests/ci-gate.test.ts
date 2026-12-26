@@ -11,6 +11,9 @@ const sha = 'a'.repeat(40);
 function run(overrides: Record<string, unknown> = {}) {
   return {
     head_sha: sha,
+    head_branch: 'main',
+    event: 'push',
+    head_repository: { full_name: 'TaigaShinohara/D-Apps-Platform' },
     path: '.github/workflows/ci.yml',
     status: 'completed',
     conclusion: 'success',
@@ -21,6 +24,16 @@ function run(overrides: Record<string, unknown> = {}) {
 
 test('publication requires the latest completed CI run to succeed', () => {
   assert.doesNotThrow(() => assertCiSucceeded([run()], sha));
+  for (const change of [
+    { event: 'pull_request' },
+    { head_branch: 'feature' },
+    { path: undefined },
+    { updated_at: 'invalid' },
+  ])
+    assert.throws(() => assertCiSucceeded([run(change)], sha));
+  assert.throws(() =>
+    assertCiSucceeded([run(), run({ conclusion: 'failure' })], sha),
+  );
   assert.throws(
     () => assertCiSucceeded([run({ conclusion: 'failure' })], sha),
     /did not succeed/,
@@ -72,6 +85,8 @@ test('CI lookup stays on the GitHub API and fails closed', async () => {
     pageSize: 1,
   });
   assert.equal(calls.length, 2);
+  assert.equal(new URL(calls[0]).searchParams.get('branch'), 'main');
+  assert.equal(new URL(calls[0]).searchParams.get('event'), 'push');
   assert.ok(calls[0].startsWith('https://api.github.com/repos/'));
   assert.equal(new URL(calls[0]).origin, 'https://api.github.com');
   assertCiSucceeded(runs, sha);

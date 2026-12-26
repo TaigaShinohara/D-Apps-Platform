@@ -12,7 +12,7 @@ import {
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { sha256 } from '../scripts/prepare-hosting.mjs';
+import { sha256, readVerifiedFiles } from '../scripts/prepare-hosting.mjs';
 
 test('bundle refuses tampered/unsigned files and revocation works without the upstream ZIP', async () => {
   const root = await mkdtemp(join(tmpdir(), 'd-apps-bundle-'));
@@ -61,7 +61,7 @@ test('bundle refuses tampered/unsigned files and revocation works without the up
     await writeFile(join(root, 'config/revoked-downloads.json'), '[]');
     await writeFile(
       join(root, 'infra/generated/manifest.json'),
-      JSON.stringify({ revoked: [] }),
+      JSON.stringify({ revoked: [], downloads: [path] }),
     );
     const zip = join(root, '.artifacts/releases', item.filename);
     await writeFile(zip, bytes);
@@ -69,6 +69,16 @@ test('bundle refuses tampered/unsigned files and revocation works without the up
     assert.deepEqual(
       await readFile(join(root, '.artifacts/hosting/public', path)),
       bytes,
+    );
+    const publicDir = join(root, '.artifacts/hosting/public');
+    const hashes = JSON.parse(
+      await readFile(join(root, '.artifacts/hosting/hashes.json'), 'utf8'),
+    );
+    assert.deepEqual((await readVerifiedFiles(hashes, publicDir))[path], bytes);
+    await writeFile(join(publicDir, path), 'changed');
+    await assert.rejects(
+      readVerifiedFiles(hashes, publicDir),
+      /changed after verification/,
     );
     assert.throws(() => run(true));
     await writeFile(zip, 'tampered');
@@ -81,9 +91,10 @@ test('bundle refuses tampered/unsigned files and revocation works without the up
       join(root, 'config/revoked-downloads.json'),
       JSON.stringify([path]),
     );
+    assert.throws(() => run(), /Stale distribution manifest/);
     await writeFile(
       join(root, 'infra/generated/manifest.json'),
-      JSON.stringify({ revoked: [path] }),
+      JSON.stringify({ revoked: [path], downloads: [] }),
     );
     await rm(zip);
     const unavailableUpstream =
@@ -131,7 +142,7 @@ test('each active macOS release needs its own policy, bytes and signing report',
       '.artifacts/releases',
     ])
       await mkdir(join(root, path), { recursive: true });
-    await json('infra/generated/manifest.json', { revoked: [] });
+
     await json('config/revoked-downloads.json', []);
     const lock: Record<string, unknown> = {};
     const policies: Record<string, unknown> = {};
@@ -166,6 +177,10 @@ test('each active macOS release needs its own policy, bytes and signing report',
         ],
       });
     }
+    await json('infra/generated/manifest.json', {
+      revoked: [],
+      downloads: Object.keys(lock),
+    });
     await json('config/distribution-lock.json', lock);
     await json('config/release-policies.json', {});
     assert.throws(() => run('verify-release'), /release policy/);
@@ -193,8 +208,23 @@ test('each active macOS release needs its own policy, bytes and signing report',
     run('prepare-hosting', '--require-signing');
     for (const path of Object.keys(lock))
       await access(join(root, '.artifacts/hosting/public', path));
+    const path = '.artifacts/releases/second.zip.verification.json';
+    const valid = JSON.parse(await readFile(join(root, path), 'utf8'));
+    for (const change of [
+      { bytes: 0 },
+      { integrity: 'failed' },
+      { team: 'OTHER' },
+      { checkedAt: '2000-01-01T00:00:00Z' },
+    ]) {
+      await json(path, { ...valid, ...change });
+      assert.throws(
+        () => run('prepare-hosting', '--require-signing'),
+        /signing verification/,
+      );
+    }
     await writeFile(join(root, '.artifacts/releases/second.zip'), 'invalid');
     assert.throws(() => run('verify-release'), /integrity mismatch/);
+    await assert.rejects(access(join(root, path)));
   } finally {
     await rm(root, { recursive: true, force: true });
   }
