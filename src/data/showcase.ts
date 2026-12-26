@@ -6,6 +6,8 @@ export interface ShowcaseEntry {
   name: string;
   summary: Bilingual;
   repository?: string;
+  /** Current GitHub repository name, when it was renamed after `repository` became the page ID. */
+  githubRepository?: string;
   members?: readonly string[];
 }
 
@@ -19,6 +21,11 @@ export interface ProjectEntry extends ShowcaseEntry {
 export interface SkillEntry extends ShowcaseEntry {
   repository: string;
   detail: Bilingual;
+}
+
+export function githubUrl(entry: ShowcaseEntry) {
+  const name = entry.githubRepository ?? entry.repository;
+  return name ? `https://github.com/TaigaShinohara/${name}` : undefined;
 }
 
 export function projectStatus(project: ProjectEntry, lang: Locale) {
@@ -95,8 +102,8 @@ export const projects: readonly ProjectEntry[] = [
     platform: 'macOS / Windows',
     repository: 'hyper-capslock',
     summary: {
-      ja: 'CapsLockを、AI開発のコックピットに。単押し=Esc、長押し=Hyper（Ctrl+Alt+Shift+Cmd/Win）。バイブコーディング特化のキー配置。',
-      en: 'Turn CapsLock into an AI-development cockpit: tap for Esc, hold for Hyper (Ctrl+Alt+Shift+Cmd/Win). A vibe-coding keymap for macOS (Karabiner) and Windows (Kanata + AutoHotkey).',
+      ja: 'CapsLockを短く押すとEsc、長押しするとHyperキーとして使えます。',
+      en: 'Tap CapsLock for Esc or hold it for Hyper.',
     },
   },
   {
@@ -148,9 +155,52 @@ export const projects: readonly ProjectEntry[] = [
       en: 'Open it once before leaving and you know how today differs from yesterday, whether you need an umbrella or sunscreen, and what to wear. The screen always shows just four things: one conclusion line, clothing, umbrella, and sunscreen.',
     },
     platform: 'Android',
+    repository: 'tenki-no-kotae',
     summary: {
       ja: '数値ではなく「結局どうしたらいいか」だけを出す天気アプリ。昨日との違い・傘・服装が玄関で決まる。',
       en: 'A weather app that shows not numbers, but what to do: how today differs from yesterday, umbrella, and clothing — decided at the door.',
+    },
+  },
+  {
+    id: 'wasmdroid',
+    name: 'WasmDroid',
+    detail: {
+      ja: 'WebAssemblyにコンパイルされた本物のLinuxカーネル上で、Android 17（LineageOS 24）をブラウザのタブ内だけで動かします。インストールもクラウド端末も不要で、ページを開いてAPKをドロップするだけで実行できます。',
+      en: 'Runs Android 17 (LineageOS 24) entirely inside a browser tab on a real Linux kernel compiled to WebAssembly. No install and no cloud phone — open the page, drop in an APK, and run it.',
+    },
+    platform: 'Web',
+    repository: 'wasmdroid',
+    summary: {
+      ja: 'ブラウザのタブ内だけでAndroid 17を動かすWebAssembly環境。APKをドロップしてすぐ実行。',
+      en: 'Android 17 running entirely in a browser tab via WebAssembly — drop in an APK and run.',
+    },
+  },
+  {
+    id: 'termux-baby',
+    name: 'Termux Baby',
+    detail: {
+      ja: '認知負荷を抑えたイージーモードのUX/UIを備えた、初心者向けのTermuxフォークです。コマンドラインに不慣れでも迷わず使い始められます。',
+      en: 'A beginner-friendly fork of Termux with a low-cognitive-load Easy Mode UX/UI, designed so newcomers can get started without friction.',
+    },
+    platform: 'Android',
+    repository: 'termux-baby',
+    summary: {
+      ja: '認知負荷を抑えたイージーモード付きの、初心者向けTermuxフォーク。',
+      en: 'Beginner-friendly fork of Termux with a low-cognitive-load Easy Mode UX/UI.',
+    },
+  },
+  {
+    id: 'idea-horihori',
+    name: 'アイデアホリホリ',
+    detail: {
+      ja: '思いついたアイデアを1行メモでストックし、AIからの質問に答えながら企画メモへ育てていくアプリです。対応端末ではオンデバイスAI（Gemini Nano / Apple Intelligence）を優先し、端末内だけでも使えます。',
+      en: 'Save one-line ideas and grow them into structured project briefs by answering AI-guided questions. Prefers on-device AI (Gemini Nano / Apple Intelligence) on supported devices and works offline for templates and notes.',
+    },
+    platform: 'Android / iOS',
+    repository: 'idea-horihori',
+    summary: {
+      ja: 'アイデアを1行ストックして、AIの質問に答えながら企画メモに育てるアプリ。',
+      en: 'Stock one-line ideas and grow them into project notes by answering AI questions.',
     },
   },
   {
@@ -285,6 +335,7 @@ export const projects: readonly ProjectEntry[] = [
       en: 'An Android app for scanning a series of QR codes in one session.',
     },
     platform: 'Android',
+    repository: 'qr-ikkiyomi',
     summary: {
       ja: '複数のQRコードを続けて読み取るためのアプリ。',
       en: 'Scan several QR codes in a row.',
@@ -305,17 +356,59 @@ export const projects: readonly ProjectEntry[] = [
     },
   },
   {
-    id: 'deeplik',
-    name: 'Deeplik',
+    id: 'pdf-no-kotae',
+    name: 'PDFのこたえ',
     detail: {
-      ja: 'プロフィールから友だちとつながり、1対1の会話やグループトークを始められるように設計しました。',
-      en: 'The app was designed around meeting friends through profiles and talking in private or group conversations.',
+      ja: '前に読んでいた文書が本棚の一番上に並び、続きから読めます。マーカーやメモ、署名、ページの結合・分割・並べ替えまで端末の中で完結します。広告もアカウント登録もなく、通信も行いません。公開はAndroid版から予定しています。',
+      en: 'The document you were reading sits at the top of your shelf, ready to continue. Highlights, notes, signatures and page merging, splitting and reordering all happen on the device. No ads, no account and no network access. Android comes first when it is released.',
     },
-    platform: 'iOS / Android',
-    status: { ja: '開発休止中', en: 'Development paused' },
+    platform: 'Android',
+    repository: 'pdf-no-kotae',
     summary: {
-      ja: 'プロフィールを共有し、選んだ友だちと個別・グループで話せるアプリ。',
-      en: 'Share a profile and talk with friends in one-to-one or group chats.',
+      ja: '広告なし・登録なしで、端末の中だけで使うPDFリーダー。届いたPDFに署名して、その場で送り返せる。',
+      en: 'A PDF reader with no ads or sign-up that keeps your files on the device. Sign a PDF you received and send it straight back.',
+    },
+  },
+  {
+    id: 'pixel-watch-connect',
+    name: 'Pixel Watch かんたん接続',
+    detail: {
+      ja: 'Pixel WatchとMacを、Wi-Fiデバッグ（adb）でつなぐツールです。毎回変わる接続ポートを自動で探して接続し、時計の名前やバッテリー、Androidのバージョンを表示します。APKを選んで時計に入れることもできます。GitHubのReleasesで、Developer ID署名とAppleの公証を済ませたアプリを配布しています。',
+      en: 'Connects a Pixel Watch to a Mac over wireless debugging (adb). It finds the port that changes each time, connects automatically, and shows the watch name, battery and Android version. You can also choose an APK to install on the watch. A Developer ID–signed, Apple-notarized app is available from GitHub Releases.',
+    },
+    platform: 'macOS',
+    repository: 'pixel-watch-connect',
+    summary: {
+      ja: 'Pixel WatchとMacを、ポート番号を調べずにつなぐ小さなツール。',
+      en: 'A small tool that connects a Pixel Watch to a Mac without looking up port numbers.',
+    },
+  },
+  {
+    id: 'yotei-no-kotae',
+    name: '予定のこたえ',
+    detail: {
+      ja: '月のグリッドが主役で、予定はドットではなく名前の文字で読めます。繰り返し予定、複数のリマインダー、祝日、ウィジェット、.icsの読み込み・書き出し、自動バックアップに対応しています。Googleカレンダーとの同期は開発中です。',
+      en: 'The month grid comes first, and events show their names instead of dots. It supports repeating events, multiple reminders, holidays, widgets, .ics import and export, and automatic backups. Google Calendar sync is in development.',
+    },
+    platform: 'Android',
+    repository: 'yotei-no-kotae',
+    summary: {
+      ja: '開いたら3秒で月の見通しがわかる、見やすさ特化のカレンダー。',
+      en: 'A calendar built for readability: see your month at a glance within three seconds.',
+    },
+  },
+  {
+    id: 'yorunoichimai',
+    name: 'よるの1まい',
+    detail: {
+      ja: '寝る前に30秒〜3分話すと、端末のAIが言い淀みや誤変換を整え、要約と原文を「今日の1枚」にまとめます。話していない内容をAIが足すことはありません。天気と気圧を添えて残し、連続記録や採点はありません。',
+      en: 'Talk for 30 seconds to 3 minutes before bed. On-device AI tidies filler words and transcription errors, then keeps a summary and your original words on one card for the day. It never adds things you did not say. Weather and air pressure are noted, with no streaks or scores.',
+    },
+    platform: 'Android / iOS',
+    repository: 'yorunoichimai',
+    summary: {
+      ja: '書かなくていい。寝る前に声で話すと、今日が1枚に残る音声日記。',
+      en: 'No writing needed. Speak before bed and your day is kept on a single card.',
     },
   },
   {
@@ -345,6 +438,20 @@ export const projects: readonly ProjectEntry[] = [
     },
   },
   {
+    id: 'deeplik',
+    name: 'Deeplik',
+    detail: {
+      ja: 'プロフィールから友だちとつながり、1対1の会話やグループトークを始められるように設計しました。',
+      en: 'The app was designed around meeting friends through profiles and talking in private or group conversations.',
+    },
+    platform: 'iOS / Android',
+    status: { ja: '開発休止中', en: 'Development paused' },
+    summary: {
+      ja: 'プロフィールを共有し、選んだ友だちと個別・グループで話せるアプリ。',
+      en: 'Share a profile and talk with friends in one-to-one or group chats.',
+    },
+  },
+  {
     id: 'deeple',
     name: 'Deeple',
     detail: {
@@ -363,31 +470,34 @@ export const skills: readonly SkillEntry[] = [
   {
     name: 'Concept-driven UX',
     repository: 'concept-driven-ux',
+    githubRepository: 'concept-driven-ux-skill',
     detail: {
       ja: 'まず誰にどんな体験を届けるかを定めます。その意図をもとに既存の機能や導線を見直し、全体のバランスを点検して、独立したレビューにかけます。',
       en: 'Define who the experience is for and what it should feel like. Use that intent to evaluate features and flows, check the balance across the app, and prepare an independent review.',
     },
     members: ['concept-driven-ux', 'experience-balance', 'independent-review'],
     summary: {
-      ja: 'アプリのコンセプトを軸に、使い方を設計し、体験のバランスや設計の整合性を点検するスキル集。',
-      en: 'Skills for designing from a product concept, balancing the experience, and running an independent review.',
+      ja: 'アプリの目的に沿って使い方を設計し、体験全体を見直します。',
+      en: 'Design and review how an app works against its original purpose.',
     },
   },
   {
     name: 'Mobile Onboarding',
     repository: 'mobile-onboarding',
+    githubRepository: 'mobile-onboarding-design-skill',
     detail: {
       ja: '初回起動で覚える操作を絞り、画面ごとに伝えたいことを一つにします。説明を読んで終わる代わりに、手順を試しながらアプリ本編へ進める導線を作ります。',
       en: 'Decide what a first-time user needs to learn and give each screen a single job. Build a short sequence where people can try the key action before entering the app.',
     },
     summary: {
-      ja: 'アプリの特徴を読み取り、初めて使う人が操作を覚えられるオンボーディングを設計・実装。',
-      en: 'Design and implement onboarding that teaches people how to use a mobile app.',
+      ja: '初めて使う人が操作を試せる案内を作ります。',
+      en: 'Build a hands-on introduction for new users.',
     },
   },
   {
     name: 'Store Submission Skills',
     repository: 'store-submission-skills',
+    githubRepository: 'store-submission-skill',
     detail: {
       ja: '審査前に必要事項を確認し、ストア向けの紹介文・キーワード・スクリーンショットを用意します。提出手順では、ストア側で入力や送信が必要な項目を追えます。',
       en: 'Check review requirements, prepare store descriptions, keywords and screenshots, then follow the submission steps to see what still needs to be entered or sent in the store console.',
@@ -398,32 +508,34 @@ export const skills: readonly SkillEntry[] = [
       'store_submission_ops',
     ],
     summary: {
-      ja: 'アプリストアの審査準備、掲載素材の作成、提出手順を支援する3つのスキル。',
-      en: 'Three skills for store review readiness, listing assets, and submission.',
+      ja: 'ストア掲載用の素材作りから審査への提出までを支援します。',
+      en: 'Prepare store listings and submit apps for review.',
     },
   },
   {
     name: 'Easy i18n',
     repository: 'easy-i18n-skill',
+    githubRepository: 'app-i18n-localization-skill',
     detail: {
       ja: '画面の文言を意味のあるキーに置き換え、翻訳カタログを一か所に集めます。原文を更新したら、変更箇所に絞って翻訳を更新できます。',
       en: 'Give UI strings semantic keys and collect them in one translation catalog. When the original changes, update the translations for the affected strings.',
     },
     summary: {
-      ja: '翻訳文を1つのICUカタログで管理し、変更した箇所から多言語対応を進めるスキル。',
-      en: 'Keep translations in one ICU catalog and translate changed strings as the app evolves.',
+      ja: '翻訳を一か所で管理し、変更した文だけを訳します。',
+      en: 'Manage translations together and translate only what changed.',
     },
   },
   {
     name: 'Simple Glass',
     repository: 'simple-glass-skill',
+    githubRepository: 'simple-glass-ui-skill',
     detail: {
       ja: '背景のぼかし、透明度、境界線を組み合わせてガラスの質感を作ります。Webとモバイルの実装例をもとに、背景が変わっても文字や操作が読み取れるように調整します。',
       en: 'Combine background blur, opacity and borders to give a surface a glass finish. Use implementation recipes for web and mobile to keep text and controls legible across backgrounds.',
     },
     summary: {
-      ja: '透け感のあるUIを、さまざまなプラットフォームで設計・実装するためのスキル。',
-      en: 'Design and implement translucent glass effects across app and web platforms.',
+      ja: 'アプリやWebにガラスのような透明感を加えます。',
+      en: 'Create translucent glass effects for apps and websites.',
     },
   },
   {
@@ -434,8 +546,8 @@ export const skills: readonly SkillEntry[] = [
       en: 'Start with the decision or action a person needs to make. Keep that information up front, reveal details on demand, and let icons or controls carry meaning where they can.',
     },
     summary: {
-      ja: 'アプリの情報量を減らし、文字に頼らずアイコン・図形・操作UIで伝える。分割・折りたたみ・段階表示で、読まなくても直感的に使える設計にするスキル。',
-      en: 'A skill to reduce app information load — less text, more icons, shapes and UI, with paging, folding and progressive disclosure so apps feel intuitive without reading.',
+      ja: '画面の情報を絞り、必要なときに詳細を見せます。',
+      en: 'Simplify screens and show details on demand.',
     },
   },
   {
@@ -446,8 +558,8 @@ export const skills: readonly SkillEntry[] = [
       en: 'Define color, type and shape tokens and choose components for each screen size and state. Review details such as contrast and touch targets once the UI is implemented.',
     },
     summary: {
-      ja: 'Material Design 3・Material You・アクセシビリティに沿ったUI設計と実装を支援するスキル。',
-      en: 'A reusable skill for designing, reviewing, and implementing accessible UI with Material Design 3 and Material You.',
+      ja: 'Material Design 3で、誰もが操作しやすい画面を設計します。',
+      en: 'Design accessible interfaces with Material Design 3.',
     },
   },
   {
@@ -460,6 +572,78 @@ export const skills: readonly SkillEntry[] = [
     detail: {
       ja: 'スキルを使い始めるときや、新しい版にそろえたいときに使うツールです。対応する環境や実行コマンドはGitHubのREADMEから確認できます。',
       en: 'Use it to get started with the collection or bring installed skills up to date. The GitHub README lists the supported environments and the commands to run.',
+    },
+  },
+  {
+    name: 'Yohaku UI Design',
+    repository: 'yohaku-ui-design-skill',
+    summary: {
+      ja: '余白と白い面、小さな差し色で画面を整えます。',
+      en: 'Design with whitespace, white surfaces and small accents of color.',
+    },
+    detail: {
+      ja: '要素を増やすのではなく削ることで、静かで柔らかなUIを設計します。背景・面・アクセントの役割を厳密に分け、視線が迷わない画面を作ります。',
+      en: 'Design quiet, soft interfaces by removing unnecessary elements. Strictly separate ground, surface, and dot accents so every screen stays calm and clear.',
+    },
+  },
+  {
+    name: 'Pleasant Motion',
+    repository: 'pleasant-motion-skill',
+    summary: {
+      ja: 'ばねの動きを使って操作に自然な手応えを与えます。',
+      en: 'Use spring animations to make interactions feel natural.',
+    },
+    detail: {
+      ja: '装飾ではなく操作の理解を助ける動きを優先し、閉形式のスプリング設定、モーフルール、モーショントークン、品質ゲートを組み合わせて実装します。',
+      en: 'Put meaningful motion first and use closed-form spring recipes, morph rules, motion tokens, and a quality gate to build animations that feel natural.',
+    },
+  },
+  {
+    name: 'Agent-Friendly App Design',
+    repository: 'agent-friendly-app-design-skill',
+    summary: {
+      ja: 'AIが画面を開かずに操作や検証ができるアプリを設計します。',
+      en: 'Design apps that AI agents can operate and test without a screen.',
+    },
+    detail: {
+      ja: '安定したID、構造化JSON出力、dry-run、verifyコマンド、さらにその上に載せるMCPレイヤーまで含めて、エージェントが安全に扱えるアプリ構造を設計します。',
+      en: 'Design apps with stable IDs, structured JSON output, dry-run and verify commands, and an MCP layer so agents can operate and test them reliably.',
+    },
+  },
+  {
+    name: 'Flowing Light Design',
+    repository: 'flowing-light-design-skill',
+    summary: {
+      ja: '光のグラデーションでAIの状態を伝えます。',
+      en: 'Show what AI is doing with gradients of light.',
+    },
+    detail: {
+      ja: 'AIの待機・思考・応答といった状態を、柔らかな光のグラデーションと動きで表現し、アプリ全体の視覚表現に統一感を持たせます。',
+      en: 'Express AI states such as idle, thinking, and responding with soft luminous gradients and motion for a cohesive app-wide visual language.',
+    },
+  },
+  {
+    name: 'Android New App Setup',
+    repository: 'android-new-app-setup-skill',
+    summary: {
+      ja: 'Androidアプリの署名鍵やリポジトリを用意し、初回ビルドを確認します。',
+      en: 'Set up signing keys and a repository, then check the first Android build.',
+    },
+    detail: {
+      ja: '専用署名鍵の管理、リポジトリ作成、初回ビルド、最終チェックまで、新しいAndroidアプリを立ち上げる際の初期工程を抜け漏れなく進めます。',
+      en: 'Walk through dedicated signing key setup, repository creation, first build, and final verification without missing steps when starting a new Android app.',
+    },
+  },
+  {
+    name: 'External Reason Motivation Review',
+    repository: 'external-reason-motivation-review-skill',
+    summary: {
+      ja: '日常の中にアプリをまた開くきっかけがあるかを点検します。',
+      en: 'Check what prompts people to return to an app in daily life.',
+    },
+    detail: {
+      ja: 'アプリ内の通知や連続記録に頼るのではなく、日常の出来事や外部のきっかけから自然にアプリを開きたくなる設計になっているかを点検します。',
+      en: 'Evaluate whether the product naturally connects to real-world triggers and external reasons to open the app, rather than relying only on internal streaks or reminders.',
     },
   },
 ];

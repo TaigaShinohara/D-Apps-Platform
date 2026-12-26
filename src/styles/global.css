@@ -31,6 +31,8 @@
 @layer base {
   :root {
     color-scheme: light;
+    --action-radius: 9px;
+    --surface-radius: 22px;
     --ink: #17253c;
     --muted: #58667a;
     --blue: #2458d3;
@@ -103,7 +105,7 @@
     gap: 1rem;
     padding: 0.85rem 1.4rem;
     border: 1px solid var(--blue);
-    border-radius: 9px;
+    border-radius: var(--action-radius);
     color: white;
     background: var(--blue);
     font-size: 0.92rem;
@@ -112,7 +114,7 @@
     min-block-size: 48px;
     transition: background-color 0.15s;
   }
-  .button:hover {
+  .button:is(:hover, :active) {
     background: #1646b6;
   }
   .text-link {
@@ -123,13 +125,13 @@
     text-decoration: none;
     min-block-size: 44px;
   }
-  .text-link:hover {
+  .text-link:is(:hover, :active) {
     text-decoration: underline;
   }
 }
 @layer components {
   .site-header {
-    min-block-size: 100px;
+    min-block-size: 80px;
     display: flex;
     align-items: center;
     gap: 3rem;
@@ -202,7 +204,7 @@
     transform: none;
   }
   .catalog {
-    padding-block: 75px;
+    padding-block: clamp(45px, 5vw, 75px);
     scroll-margin-block-start: 30px;
   }
   .section-heading {
@@ -255,28 +257,14 @@
     background: white;
   }
   .promise {
-    display: grid;
-    grid-template-columns: 105px 1fr;
-    gap: 35px;
-    padding: 42px;
-    background: var(--soft);
-    border-radius: 15px;
-    margin-block-end: 80px;
-  }
-  .promise-symbol {
-    display: grid;
-    place-items: center;
-    font-size: 4rem;
-    color: var(--blue);
-    font-weight: 700;
-    letter-spacing: -0.08em;
+    border-top: 1px solid var(--line);
+    padding-block: 36px;
   }
   .promise h2 {
     margin-block: 7px 14px;
   }
   .promise p {
     max-width: 680px;
-    color: var(--muted);
     font-size: 0.92rem;
   }
   .promise .text-link {
@@ -291,11 +279,6 @@
     display: flex;
     justify-content: space-between;
     gap: 35px;
-  }
-  .footer-top p {
-    color: var(--muted);
-    font-size: 0.8rem;
-    margin-top: 8px;
   }
   .footer-top nav {
     display: flex;
@@ -343,8 +326,11 @@
     gap: 55px;
     align-items: start;
   }
+  .project-overview {
+    max-inline-size: 65ch;
+  }
   .lead {
-    color: var(--muted);
+    color: var(--ink);
     font-size: 1.08rem;
     line-height: 1.95;
   }
@@ -380,7 +366,6 @@
     font-size: 1rem;
   }
   .detail-section p {
-    color: var(--muted);
     margin-top: 10px;
   }
   .steps {
@@ -561,15 +546,6 @@
     }
     .section-heading > p {
       margin-top: 3px;
-    }
-    .promise {
-      grid-template-columns: 1fr;
-      padding: 26px;
-      gap: 12px;
-      margin-bottom: 50px;
-    }
-    .promise-symbol {
-      display: none;
     }
     .promise h2 {
       font-size: 1.35rem;

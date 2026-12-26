@@ -60,8 +60,10 @@ The catalog reuses the app icons listed above. It also uses these publisher asse
 | VideoHarbor          | `extension/icons/icon-128.png` at `1da448d`                                               | `third-party/VideoHarbor-LICENSE`          |
 | Scriptlet            | Adaptive launcher foreground and background color at `591fe04`, rendered as PNG           | `third-party/Scriptlet-LICENSE`            |
 | mori                 | `apple/Mobile/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png` from the local project | Publisher artwork                          |
+| PDFのこたえ          | `store/icon-512.png` at `41d3997`, corners filled to a square                             | `third-party/pdf-no-kotae-LICENSE`         |
+| よるの1まい          | `ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png` at `189963d`    | `third-party/yorunoichimai-LICENSE`        |
 
-D-Apps provides catalog pictograms for うろぼえ, Face MBTI, QR一気よみ, KageCam, ハイパーCapsLock, LiveFeel, オトナレベル100, ミガケル, 天気のこたえ, もち守り, the skills, and Skills Updater. The pictograms are covered by the site license.
+D-Apps provides catalog pictograms for うろぼえ, Face MBTI, QR一気よみ, KageCam, ハイパーCapsLock, LiveFeel, オトナレベル100, ミガケル, 天気のこたえ, もち守り, Pixel Watch かんたん接続, 予定のこたえ, the skills, and Skills Updater. The pictograms are covered by the site license.
 
 The showcase also uses these images from the project sources:
 

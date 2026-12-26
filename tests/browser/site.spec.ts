@@ -5,6 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { appDetails, apps } from '../../src/lib/catalog';
 import {
   projects as showcasedProjects,
+  projectStatus,
   skills as showcasedSkills,
 } from '../../src/data/showcase';
 import {
@@ -254,6 +255,13 @@ test('published external apps can be reached in both languages without JavaScrip
     {
       id: 'charmshelf',
       name: 'CharmShelf',
+      url: 'https://apps.apple.com/jp/app/charmshelf/id6838170285',
+      ja: 'App Storeで見る',
+      en: 'View on App Store',
+    },
+    {
+      id: 'charmshelf',
+      name: 'CharmShelf',
       url: 'https://github.com/TaigaShinohara/CharmShelf/releases/tag/v1.0.12-oss.2',
       ja: 'GitHubでプレビュー版を見る',
       en: 'View preview on GitHub',
@@ -350,6 +358,15 @@ test('the homepage links separate projects and skills directories without JS', a
       'tiger-screen-shot',
       'omamori_pet',
       'kagecam',
+      'tenki-no-kotae',
+      'wasmdroid',
+      'termux-baby',
+      'idea-horihori',
+      'qr-ikkiyomi',
+      'pdf-no-kotae',
+      'pixel-watch-connect',
+      'yotei-no-kotae',
+      'yorunoichimai',
     ]) {
       await expect(
         projects.locator(`a[href="${github}${repo}"]`),
@@ -372,6 +389,12 @@ test('the homepage links separate projects and skills directories without JS', a
       'Minimal Information Design',
       'Material Design 3 UI',
       'Skills Updater',
+      'Yohaku UI Design',
+      'Pleasant Motion',
+      'Agent-Friendly App Design',
+      'Flowing Light Design',
+      'Android New App Setup',
+      'External Reason Motivation Review',
     ]);
     for (const skill of showcasedSkills) {
       const route = `/${lang}/skills/${skill.repository}/`;
@@ -381,7 +404,9 @@ test('the homepage links separate projects and skills directories without JS', a
       expect(sitemap).toContain(canonicalOrigin + route);
       const detail = await request.get(route);
       expect(detail.ok(), route).toBe(true);
-      expect(await detail.text()).toContain(github + skill.repository);
+      expect(await detail.text()).toContain(
+        github + (skill.githubRepository ?? skill.repository),
+      );
     }
     const icons = page.locator('.catalog-card-visual img');
     await expect(icons).toHaveCount(showcasedSkills.length);
@@ -551,6 +576,38 @@ test('revoked URLs cannot be downloaded or linked from public app pages', async 
       expect(targets.some((target) => revoked.includes(target))).toBe(false);
     }
 });
+test('shared header keeps its designed colors on project detail pages', async ({
+  page,
+}) => {
+  // CSS の読み込み順で @layer の優先順位が逆転し、プロジェクト詳細だけ
+  // ヘッダーがリンク色（青）になった事故（2026-12-12 監査 M1）の再発防止。
+  const headerColor = async (path: string) => {
+    await page.goto(path);
+    return page
+      .locator('.header-links a')
+      .first()
+      .evaluate((el) => getComputedStyle(el).color);
+  };
+  const homeColor = await headerColor('/ja/');
+  expect(homeColor).toBe('rgb(88, 102, 122)');
+  expect(await headerColor('/ja/projects/uroboe/')).toBe(homeColor);
+  expect(await headerColor('/en/projects/uroboe/')).toBe(homeColor);
+});
+test('project directory lists inactive projects last and demoted', async ({
+  page,
+}) => {
+  await page.goto('/ja/projects/');
+  const cards = page.locator('#projects .catalog-card');
+  await expect(cards.last()).toHaveAttribute('data-availability', 'inactive');
+  await expect(cards.nth(-2)).toHaveAttribute('data-availability', 'inactive');
+  const names = await cards.locator('h3').allTextContents();
+  expect(
+    names
+      .slice(-2)
+      .map((name) => name.trim())
+      .sort(),
+  ).toEqual(['Deeple', 'Deeplik']);
+});
 test('direct release bytes available for deterministic download test', async () => {
   test.skip(!oneclipAvailable, 'OneClip distribution is currently stopped');
   expect((await readFile('.artifacts/releases/OneClip-1.0.1.zip')).length).toBe(
@@ -616,6 +673,44 @@ test('support, license and data disclosures follow the bilingual catalog', async
         expect(detail.indexOf('class="download-option"')).toBeGreaterThan(
           privacy,
         );
+    }
+  }
+});
+
+test('catalog distinguishes internal details from external sources and keeps project status visible once', async ({
+  page,
+}) => {
+  for (const lang of ['ja', 'en'] as const) {
+    for (const [section, count] of [
+      ['apps', apps.length],
+      ['projects', showcasedProjects.length],
+      ['skills', showcasedSkills.length],
+    ] as const) {
+      await page.goto('/' + lang + '/' + section + '/');
+      const directions = await page
+        .locator('.catalog-card-link')
+        .evaluateAll((links) =>
+          links.map((link) => getComputedStyle(link, '::after').content),
+        );
+      expect(directions.length).toBe(count);
+      expect(directions.every((value) => value.includes('→'))).toBe(true);
+      await expect(
+        page.locator('.catalog-source').filter({ hasNotText: '↗' }),
+      ).toHaveCount(0);
+    }
+    for (const id of ['mori', 'imagecrate', 'deeple']) {
+      const project = showcasedProjects.find((entry) => entry.id === id)!;
+      await page.goto('/' + lang + '/projects/' + id + '/');
+      const status = projectStatus(project, lang);
+      await expect(page.locator('.app-hero-meta')).toContainText(status);
+      await expect(page.locator('.download-panel')).toHaveCount(
+        project.repository ? 1 : 0,
+      );
+      await expect(page.locator('.app-hero-get')).toHaveCount(
+        project.repository ? 1 : 0,
+      );
+      if (project.repository)
+        await expect(page.locator('.download-panel')).not.toContainText(status);
     }
   }
 });

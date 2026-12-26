@@ -77,7 +77,7 @@ const links = ja
         <a href={`/${lang}/apps/`}>{ja ? 'アプリ' : 'Apps'}</a>
         <a href={`/${lang}/projects/`}>{ja ? '作品' : 'Projects'}</a>
         <a href={`/${lang}/skills/`}>{ja ? 'スキル' : 'Skills'}</a>
-        <a href={`/${lang}/about/`}>{ja ? 'このサイトについて' : 'About'}</a>
+        <a href={`/${lang}/about/`}>{ja ? 'D-Appsについて' : 'About'}</a>
       </nav>
       <nav aria-label={ja ? '言語' : 'Language'} class="language-switch">
         <a
@@ -113,11 +113,6 @@ const links = ja
             />
             D-Apps
           </a>
-          <p>
-            {ja
-              ? '小さな道具を、ていねいに。'
-              : 'Small tools, thoughtfully made.'}
-          </p>
         </div>
         <nav aria-label={ja ? 'サイト情報' : 'Site information'}>
           {links.map(([slug, label]) => (

@@ -17,11 +17,8 @@
     padding: clamp(22px, 4vw, 60px);
     margin-block-end: clamp(32px, 4.5vw, 66px);
     min-block-size: 380px;
-    border-radius: 28px;
-    border: 1px solid color-mix(in srgb, var(--art-accent) 20%, transparent);
-    background:
-      radial-gradient(ellipse at 100% 4%, var(--art-tint), transparent 65%),
-      var(--art-bg);
+    border-radius: var(--surface-radius);
+    background: var(--art-bg);
     color: var(--art-ink);
   }
 
@@ -58,7 +55,7 @@
     margin-block-start: 22px;
     padding: 0.4em 1.15em;
     border: 1px solid transparent;
-    border-radius: 100px;
+    border-radius: var(--action-radius);
     font-size: 0.9rem;
     font-weight: 700;
     color: var(--art-bg);
@@ -66,7 +63,7 @@
     text-decoration: none;
   }
 
-  .app-hero-get:hover {
+  .app-hero-get:is(:hover, :active) {
     text-decoration: underline;
   }
 
@@ -85,37 +82,7 @@
     place-items: center;
     overflow: hidden;
     border-radius: inherit;
-    background:
-      radial-gradient(ellipse at 50% 65%, var(--art-tint), transparent 76%),
-      var(--art-bg);
-  }
-
-  .app-visual-canvas::before {
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    content: '';
-    background: radial-gradient(
-        circle,
-        color-mix(in srgb, var(--art-accent) 38%, transparent) 1px,
-        transparent 1.5px
-      )
-      50% 50% / 19px 19px;
-    mask-image: radial-gradient(ellipse, black, transparent 85%);
-  }
-
-  .app-visual[data-art='mark'] .app-visual-canvas::after,
-  .app-visual[data-art='character'] .app-visual-canvas::after {
-    position: absolute;
-    z-index: -1;
-    inline-size: 57%;
-    aspect-ratio: 1;
-    border: 1px solid color-mix(in srgb, var(--art-accent) 27%, transparent);
-    border-radius: 50%;
-    box-shadow:
-      0 0 0 17px color-mix(in srgb, var(--art-accent) 7%, transparent),
-      0 0 0 37px color-mix(in srgb, var(--art-accent) 4%, transparent);
-    content: '';
+    background: var(--art-bg);
   }
 
   .app-visual-canvas > img {
@@ -124,7 +91,7 @@
     max-block-size: 100%;
     object-fit: contain;
     border-radius: 8px;
-    box-shadow: 0 16px 28px rgb(10 15 35 / 20%);
+    box-shadow: 0 4px 12px rgb(10 15 35 / 14%);
   }
 
   .app-visual[data-art='phone'] img {
@@ -149,7 +116,7 @@
     overflow: hidden;
     background: var(--art-ink);
     color: var(--art-bg);
-    box-shadow: 0 12px 24px rgb(10 15 35 / 21%);
+    box-shadow: 0 4px 12px rgb(10 15 35 / 14%);
     font-size: 2.5rem;
     font-weight: 750;
   }
@@ -164,7 +131,7 @@
     min-block-size: clamp(240px, 31vw, 390px);
     border-radius: 18px;
     padding: clamp(18px, 3vw, 40px);
-    border: 1px solid color-mix(in srgb, var(--art-accent) 24%, transparent);
+    padding-inline: 0;
   }
 
   .app-hero-media .app-visual-canvas > img {
@@ -182,6 +149,7 @@
   }
 
   .app-hero-media figcaption {
+    color: var(--art-ink);
     margin-block-start: 10px;
     font-size: 0.76rem;
     line-height: 1.45;
@@ -334,6 +302,28 @@
     --art-tint: #fff8e8;
     --art-accent: #854608;
   }
+  [data-brand='pdf-no-kotae'] {
+    --art-bg: #f9dde8;
+    --art-tint: #fff2f7;
+    --art-accent: #9c1048;
+  }
+  [data-brand='pixel-watch-connect'] {
+    --art-bg: #d3ebe9;
+    --art-tint: #effaf9;
+    --art-accent: #24585b;
+  }
+  [data-brand='yotei-no-kotae'] {
+    --art-bg: #ececea;
+    --art-tint: #fafaf9;
+    --art-ink: #1b1b1b;
+    --art-accent: #3a3a3c;
+  }
+  [data-brand='yorunoichimai'] {
+    --art-bg: #f8ead0;
+    --art-tint: #fffaf0;
+    --art-ink: #2b2117;
+    --art-accent: #9a4610;
+  }
   [data-brand='mochimori'] {
     --art-bg: #cfe9fa;
     --art-tint: #eaf8ff;
@@ -403,7 +393,6 @@
     .app-hero {
       grid-template-columns: minmax(0, 1fr);
       min-block-size: auto;
-      border-radius: 22px;
     }
 
     .app-hero-media .app-visual-canvas {

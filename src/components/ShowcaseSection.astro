@@ -1,5 +1,6 @@
 ---
 import {
+  githubUrl,
   projectStatus,
   type ProjectEntry,
   type SkillEntry,
@@ -32,6 +33,7 @@ const ja = lang === 'ja';
     {items.map((item) => {
       const project = 'id' in item;
       const brand = project ? item.id : item.repository;
+      const inactive = project && item.status !== undefined;
       return (
         <article
           data-entry
@@ -42,6 +44,7 @@ const ja = lang === 'ja';
           data-search={item.detail[lang]}
           class="catalog-card"
           data-brand={brand}
+          data-availability={inactive ? 'inactive' : undefined}
         >
           <div class="catalog-card-visual">
             <AppVisual id={brand} name={item.name} lang={lang} compact />
@@ -64,7 +67,7 @@ const ja = lang === 'ja';
             {item.repository && (
               <a
                 class="catalog-source"
-                href={`https://github.com/TaigaShinohara/${item.repository}`}
+                href={githubUrl(item)}
                 rel="noopener noreferrer"
               >
                 {ja ? 'GitHubで見る' : 'View on GitHub'}

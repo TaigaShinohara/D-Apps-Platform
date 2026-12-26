@@ -48,8 +48,8 @@ const hasPreview = app.distributions.some(
       getLabel={
         app.distributions.length > 0
           ? ja
-            ? '入手方法を見る'
-            : 'See how to get it'
+            ? '入手方法'
+            : 'How to get it'
           : undefined
       }
     />
@@ -105,7 +105,7 @@ const hasPreview = app.distributions.some(
           </p>
         </section>
         <section class="detail-section">
-          <h2>{ja ? '知っておいてほしいこと' : 'Before you install'}</h2>
+          <h2>{ja ? '入手前の注意点' : 'Before you install'}</h2>
           <p>{app.limitations[lang]}</p>
           {hasDirectDownload && (
             <p>

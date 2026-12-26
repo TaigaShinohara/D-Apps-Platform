@@ -51,21 +51,58 @@ jobs:
           terraform -chdir=infra/gcp fmt -check
           terraform -chdir=infra/gcp init -backend=false -input=false -lockfile=readonly
           terraform -chdir=infra/gcp validate
-      - run: npx playwright install --with-deps chromium firefox webkit msedge
-      - run: npm run verify:catalog
-      - run: npm run test:e2e
-        env:
-          PLAYWRIGHT_INCLUDE_EDGE: '1'
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        if: always()
-        with:
-          name: browser-report
-          path: playwright-report/
-          retention-days: 7
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: reviewed-site-and-infrastructure
           path: |
             dist/
             infra/generated/
+          retention-days: 7
+
+  # Browser tests run per Playwright project in parallel jobs. The config keeps
+  # workers: 1, so each browser still runs its tests one at a time; only the
+  # browsers no longer wait for each other. Every project the single job ran
+  # (Edge included) still runs, and the workflow fails if any of them fails.
+  e2e:
+    name: e2e (${{ matrix.project }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - project: chromium
+            browser: chromium
+          - project: firefox
+            browser: firefox
+          - project: edge
+            browser: msedge
+          - project: webkit
+            browser: webkit
+          - project: mobile
+            browser: webkit
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      # The preview server serves dist/ with infra/generated/manifest.json, and
+      # the download test reads the release bytes that verify:release fetches.
+      - run: npm run build
+      - run: npm run verify:release -- --fetch
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - if: matrix.project == 'chromium'
+        run: npm run verify:catalog
+      - run: npx playwright test --project=${{ matrix.project }}
+        env:
+          PLAYWRIGHT_INCLUDE_EDGE: '1'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: browser-report-${{ matrix.project }}
+          path: playwright-report/
           retention-days: 7
