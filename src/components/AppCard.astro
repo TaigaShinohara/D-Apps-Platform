@@ -11,6 +11,14 @@ interface Props {
 
 const { app, lang } = Astro.props;
 const platforms = [...new Set(app.distributions.map((item) => item.platform))];
+const keywords: Record<string, string> = {
+  oneclip:
+    'スクショ スクリーンショット 画面キャプチャ スクリーンキャプチャ screenshot screen capture',
+  charmshelf: '写真整理 メディア管理 photo organizer',
+  yoriai: '日記 気分 感情 mood diary journal',
+  profilemaker: 'プロフィール 名刺 profile card',
+  'personal-color-check': 'パーソナルカラー 色診断 personal color',
+};
 const sources = [
   ...new Set(
     app.distributions.map((item) => distributionKindLabel(item, lang)),
@@ -23,12 +31,26 @@ const sources = [
   data-brand={app.id}
   data-app-card
   data-entry
-  data-search={app.description[lang]}
+  data-search={[
+    app.name,
+    ...Object.values(app.description),
+    ...Object.values(app.summary),
+    ...app.features.flatMap((f) => Object.values(f)),
+    keywords[app.id],
+    categories[app.category][lang],
+    ...platforms,
+    ...sources,
+    app.price[lang],
+    platforms.some((p) => p.includes('iPhone')) ? 'iOS' : '',
+    platforms.some((p) => p.includes('iPad')) ? 'iPadOS' : '',
+  ].join(' ')}
   data-offers={JSON.stringify(
-    app.distributions.map(({ platform, kind }) => ({ platform, kind })),
+    app.distributions.flatMap(({ platform, kind }) =>
+      platform.split(' / ').map((device) => ({ platform: device, kind })),
+    ),
   )}
   data-category={app.category}
-  data-platforms={platforms.join(',')}
+  data-platforms={platforms.flatMap((p) => p.split(' / ')).join(',')}
 >
   <div class="catalog-card-visual">
     <AppVisual

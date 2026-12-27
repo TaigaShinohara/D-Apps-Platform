@@ -5,7 +5,7 @@ import ShowcaseSection from './ShowcaseSection.astro';
 import { apps, categories, type Locale } from '../lib/catalog';
 import { distributionKindLabel } from '../lib/distribution';
 import { projects, skills, projectStatus } from '../data/showcase';
-import { scriptIntegrity } from '../lib/security.mjs';
+
 import '../styles/app-artwork.css';
 import '../styles/catalog-cards.css';
 interface Props {
@@ -23,7 +23,7 @@ const distributions = apps.flatMap((app) => app.distributions);
 const platforms =
   section === 'projects'
     ? projects.flatMap((p) => p.platform?.split(' / ') ?? [])
-    : distributions.map((d) => d.platform);
+    : distributions.flatMap((d) => d.platform.split(' / '));
 const all = ja ? 'すべて' : 'All';
 const search = ja ? '名前や用途で検索' : 'Search by name or purpose';
 ---
@@ -49,7 +49,12 @@ const search = ja ? '名前や用途で検索' : 'Search by name or purpose';
     <div class="filters" data-filters hidden>
       <label for="catalog-search">
         {search}
-        <input type="search" id="catalog-search" autocomplete="off" />
+        <input
+          type="search"
+          id="catalog-search"
+          autocomplete="off"
+          maxlength="160"
+        />
       </label>
       {section === 'apps' && apps.length >= 6 && (
         <label>
@@ -96,19 +101,39 @@ const search = ja ? '名前や用途で検索' : 'Search by name or purpose';
           {ja ? '公開状況' : 'Availability'}
           <select data-key="status">
             <option value="">{all}</option>
-            {[...new Set(projects.map((p) => projectStatus(p, lang)))].map(
-              (status) => (
-                <option>{status}</option>
+            {[
+              ...new Map(
+                projects.map((p) => [
+                  projectStatus(p, 'en'),
+                  projectStatus(p, lang),
+                ]),
               ),
-            )}
+            ].map(([key, label]) => (
+              <option value={key}>{label}</option>
+            ))}
           </select>
         </label>
       )}
-      <button type="button" class="button" data-reset>
+    </div>
+    <div class="result-bar" data-results hidden>
+      <p data-result-status role="status"></p>
+      <button type="button" data-reset>
         {ja ? '条件を解除' : 'Clear filters'}
       </button>
     </div>
-    <p data-result-status role="status"></p>
+    <div class="notice" data-empty hidden>
+      <strong>
+        {ja ? '条件に合う項目が見つかりませんでした' : 'No matches found'}
+      </strong>
+      <p>
+        {ja
+          ? 'キーワードを短くするか、条件を解除してみてください。'
+          : 'Try a shorter search or clear the filters.'}
+      </p>
+      <button type="button" data-reset>
+        {ja ? 'すべて表示' : 'Show all results'}
+      </button>
+    </div>
   </div>
   {section === 'apps' ? (
     <section class="wrap showcase" aria-label={title}>
@@ -126,10 +151,14 @@ const search = ja ? '名前や用途で検索' : 'Search by name or purpose';
       title={ja ? '一覧' : 'All entries'}
     />
   )}
-  <script
-    is:inline
-    src="/scripts/filter.js"
-    integrity={scriptIntegrity}
-    defer
-  ></script>
+  {section === 'projects' && (
+    <div class="wrap paging" hidden data-paging>
+      <button type="button" class="button" data-more>
+        {ja ? 'もっと見る' : 'Show more'}
+      </button>
+      <a data-top href="#content">
+        {ja ? '一覧の先頭へ' : 'Back to top'} ↑
+      </a>
+    </div>
+  )}
 </Layout>

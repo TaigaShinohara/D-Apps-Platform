@@ -12,6 +12,19 @@ const { label, ...attributes } = distributionLink(app, item, lang);
 ---
 
 <a class="button" {...attributes}>
-  <span aria-hidden="true">{direct ? '↓' : '↗'}</span>
+  <svg
+    aria-hidden="true"
+    width="16"
+    height="16"
+    viewBox="0 0 16 16"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+  >
+    <path d={direct ? 'M8 1v12M2 8l6 6 6-6' : 'M2 14 14 2M3 2h11v11'} />
+  </svg>
+  {item.kind === 'store' || item.kind === 'github-preview'
+    ? item.platform + ' · '
+    : ''}
   {label}
 </a>

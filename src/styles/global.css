@@ -178,10 +178,11 @@
     display: flex;
     align-items: center;
     gap: 0.65rem;
-    font-size: 0.75rem;
+    font-size: 0.875rem;
   }
   .language-switch a {
-    padding-block: 12px;
+    padding-block: 10px;
+    min-inline-size: 44px;
     color: var(--muted);
     text-decoration: none;
   }
@@ -397,6 +398,7 @@
     margin-block: 22px;
   }
   .download-option .button {
+    text-align: center;
     width: 100%;
     gap: 8px;
     font-size: 0.85rem;
@@ -525,9 +527,76 @@
     .header-links {
       order: 3;
       width: 100%;
-      column-gap: 22px;
-      margin-top: -12px;
-      font-size: 0.8rem;
+      column-gap: 5px;
+      margin-top: -18px;
+      font-size: 0.875rem;
+    }
+    .header-links a {
+      min-inline-size: 44px;
+      text-align: center;
+      padding-block: 10px;
+    }
+    .site-header {
+      padding-block: 6px;
+      column-gap: 6px;
+    }
+    .language-switch {
+      gap: 6px;
+    }
+    .directory {
+      padding-block: 16px 8px;
+    }
+    .directory h1 {
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+    }
+    .directory .filters {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 10px;
+      margin: 8px 0 0;
+    }
+    .directory .filters label {
+      gap: 2px;
+      font-size: 0.875rem;
+    }
+    .directory .filters label:first-child {
+      grid-column: 1/-1;
+    }
+    .directory .filters :is(input, select) {
+      padding: 6px;
+      height: 44px;
+    }
+    .directory + .showcase .section-heading {
+      margin-bottom: 10px;
+    }
+    .directory + .showcase .app-grid {
+      gap: 10px;
+    }
+    .directory + .showcase .catalog-card {
+      display: grid;
+      grid-template-columns: 26% minmax(0, 1fr);
+      align-items: center;
+    }
+    .directory + .showcase .catalog-card-visual .app-visual-canvas {
+      grid-template-rows: minmax(0, 1fr);
+      height: 128px;
+      padding: 5px;
+      border-radius: 10px;
+    }
+    .directory + .showcase .catalog-card-body {
+      padding: 10px;
+      gap: 3px;
+    }
+    .directory + .showcase .card-summary {
+      font-size: 0.9rem;
+      margin: 0;
+    }
+    .directory + .showcase .catalog-card h3 {
+      font-size: 1.08rem;
+    }
+    .download-panel {
+      padding: 16px;
     }
     .language-switch {
       margin-left: auto;
@@ -602,6 +671,7 @@
   .filters select,
   .filters input {
     font: inherit;
+    font-size: 1rem;
     min-width: 0;
     width: 100%;
     border-radius: 10px;
@@ -610,10 +680,60 @@
     background: white;
     color: var(--ink);
   }
-  .filters button {
+  [data-reset] {
     cursor: pointer;
     font: inherit;
+    background: none;
+    border: 0;
+    color: var(--blue);
+    text-decoration: underline;
+    min-height: 44px;
+    padding: 0 4px;
   }
+  .result-bar,
+  .paging {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .paging {
+    padding-block: 0 40px;
+  }
+  .directory .filters {
+    margin-bottom: 0;
+  }
+  .install-notice {
+    background: #fff5dd;
+    color: #523606;
+    border-inline-start: 4px solid #be7400;
+    padding: 14px;
+    font-size: 0.94rem;
+  }
+  .install-notice h3 {
+    font-size: 1rem;
+    margin-bottom: 6px;
+  }
+  .install-notice p + p {
+    margin-top: 8px;
+  }
+  .download-option svg {
+    flex-shrink: 0;
+  }
+  .download-option[data-kind='github-preview'] .button {
+    background: #604098;
+    border-color: #604098;
+  }
+  .download-option + .download-option .button {
+    background: white;
+    color: var(--blue);
+    text-align: center;
+  }
+  .download-option[data-kind='github-preview'] .button:hover {
+    text-decoration: underline;
+  }
+
   .notice,
   .data-notice {
     margin-block: 1rem;

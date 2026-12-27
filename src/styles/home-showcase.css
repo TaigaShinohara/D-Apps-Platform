@@ -62,26 +62,75 @@
 
   .studio-tile .app-visual-canvas {
     grid-template-rows: minmax(0, 1fr);
-    block-size: clamp(88px, 10vw, 132px);
+    block-size: clamp(128px, 14vw, 185px);
     padding: 10px 16px;
     border-radius: 15px 15px 0 0;
   }
 
   .studio-tile-editor .app-visual-canvas {
-    block-size: clamp(116px, 16vw, 210px);
-    padding: 14px 24px;
+    block-size: clamp(170px, 19vw, 245px);
+    padding: 6px;
   }
 
-  .studio-tile > span {
+  .studio-gallery h2 {
+    grid-column: 1/-1;
+    font-size: 1.25rem;
+  }
+  .tile-copy {
+    min-inline-size: 0;
+    grid-template-columns: minmax(0, 1fr);
+    display: grid;
+    gap: 4px;
+    padding: 12px;
+    line-height: 1.5;
+  }
+  .tile-copy strong {
     display: flex;
     justify-content: space-between;
-    gap: 0.25em;
-    padding: 0.6em 0.85em;
-    font-size: 0.82rem;
-    font-weight: 700;
-    line-height: 1.4;
+    gap: 4px;
+    font-size: 1rem;
   }
-
+  .tile-copy p,
+  .tile-copy small {
+    font-size: 0.875rem;
+  }
+  .studio-tile-editor {
+    grid-template-columns: 42% 1fr;
+    grid-template-rows: auto;
+    align-items: center;
+  }
+  .studio-tile-editor .app-visual-canvas {
+    border-radius: 15px;
+  }
+  .studio-tile:not(.studio-tile-editor) {
+    grid-template-rows: auto 1fr;
+  }
+  .studio-tile:not(.studio-tile-editor) .tile-copy {
+    grid-template-rows: auto 1fr auto;
+  }
+  @media (max-width: 520px) {
+    .studio-actions {
+      column-gap: 12px;
+    }
+    .studio-actions .button {
+      padding-inline: 14px;
+      gap: 8px;
+    }
+    .studio-actions .text-link {
+      gap: 6px;
+    }
+    .studio-gallery .studio-tile {
+      grid-column: 1/-1;
+      grid-template-columns: 34% 1fr;
+      grid-template-rows: auto;
+      align-items: center;
+    }
+    .studio-gallery .app-visual-canvas {
+      block-size: 150px;
+      padding: 5px;
+      border-radius: 15px;
+    }
+  }
   .music-feature {
     position: relative;
     display: grid;

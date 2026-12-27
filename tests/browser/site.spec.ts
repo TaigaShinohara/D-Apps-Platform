@@ -235,15 +235,15 @@ test('published external apps can be reached in both languages without JavaScrip
       id: 'profilemaker',
       name: 'ProfileMaker -deedee-',
       url: 'https://apps.apple.com/jp/app/profilemaker-deedee/id6748630920',
-      ja: 'App Storeで見る',
-      en: 'View on App Store',
+      ja: 'iPhone · App Storeで見る',
+      en: 'iPhone · View on App Store',
     },
     {
       id: 'yoriai',
       name: 'yoriAI',
       url: 'https://apps.apple.com/jp/app/yoriai/id6758237138',
-      ja: 'App Storeで見る',
-      en: 'View on App Store',
+      ja: 'iPhone · App Storeで見る',
+      en: 'iPhone · View on App Store',
     },
     {
       id: 'personal-color-check',
@@ -256,15 +256,15 @@ test('published external apps can be reached in both languages without JavaScrip
       id: 'charmshelf',
       name: 'CharmShelf',
       url: 'https://apps.apple.com/jp/app/charmshelf/id6838170285',
-      ja: 'App Storeで見る',
-      en: 'View on App Store',
+      ja: 'iPhone / iPad · App Storeで見る',
+      en: 'iPhone / iPad · View on App Store',
     },
     {
       id: 'charmshelf',
       name: 'CharmShelf',
       url: 'https://github.com/TaigaShinohara/CharmShelf/releases/tag/v1.0.12-oss.2',
-      ja: 'GitHubでプレビュー版を見る',
-      en: 'View preview on GitHub',
+      ja: 'Android · GitHubでプレビュー版を見る',
+      en: 'Android · View preview on GitHub',
     },
   ];
   for (const listing of listings) {
@@ -636,6 +636,11 @@ test('directory search combines criteria, clears empty results and stays local',
     await page.getByRole('button', { name: 'Clear filters' }).click();
     await expect(input).toBeFocused();
     await expect(input).toHaveValue('');
+    if (section === 'projects') {
+      await expect(page.locator('[data-entry]:visible')).toHaveCount(8);
+      while (await page.locator('[data-more]').isVisible())
+        await page.locator('[data-more]').click();
+    }
     await expect(page.locator('[data-entry]:visible')).toHaveCount(
       section === 'apps'
         ? apps.length
@@ -713,4 +718,70 @@ test('catalog distinguishes internal details from external sources and keeps pro
         await expect(page.locator('.download-panel')).not.toContainText(status);
     }
   }
+});
+
+test('platform filters, device aliases and recovery agree', async ({
+  page,
+}) => {
+  await page.goto('/ja/apps/');
+  const search = page.getByRole('searchbox');
+  const platform = page.locator('[data-platform]');
+  const results = page.locator('[data-app-card]:visible h3');
+  await platform.selectOption('iPhone');
+  const names = await results.allTextContents();
+  expect(names).toContain('CharmShelf');
+  await platform.selectOption('iPad');
+  await expect(results).toContainText(['CharmShelf']);
+  await platform.selectOption('');
+  for (const text of ['iPhone', 'ｉＯＳ']) {
+    await search.fill(text);
+    await expect(results).toHaveText(names);
+  }
+  if (oneclipAvailable) {
+    await search.fill('スクリーンショット');
+    await expect(results).toHaveText(['OneClip']);
+  }
+  await search.fill('');
+  await platform.selectOption('Android');
+  await page.locator('[data-key=kind]').selectOption('store');
+  await expect(page.locator('[data-empty]')).toBeVisible();
+  await page.locator('[data-empty] button').click();
+  await expect(search).toBeFocused();
+  await expect(results).toHaveCount(apps.length);
+  await page.goto('/ja/skills/');
+  await search.fill('GitHub');
+  expect(await page.locator('[data-entry]:visible').count()).toBeLessThan(
+    showcasedSkills.length,
+  );
+});
+
+test('Android selection survives detail, language and reload with warnings first', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/ja/apps/');
+  const first = page.locator('[data-entry]').first();
+  expect((await first.boundingBox())!.y).toBeLessThan(430);
+  await expect(page.getByRole('searchbox')).toHaveCSS('font-size', '16px');
+  await page.getByRole('searchbox').fill('CharmShelf');
+  await page.locator('[data-platform]').selectOption('Android');
+  await page.locator('[data-brand=charmshelf] .catalog-card-link').click();
+  await page.locator('.app-hero-get').click();
+  await expect(page.locator('.download-option').first()).toContainText(
+    'Android',
+  );
+  await expect(
+    page.locator('.install-notice + .download-option'),
+  ).toContainText('Android');
+  await page.reload();
+  await page.locator('.language-switch a[lang=en]').click();
+  await expect(page.locator('.download-option').first()).toContainText(
+    'Android',
+  );
+  await page.locator('.back-link').click();
+  await expect(page.getByRole('searchbox')).toHaveValue('CharmShelf');
+  await expect(page.locator('[data-platform]')).toHaveValue('Android');
+  expect(new URL(page.url()).search).toBe('');
+  await page.locator('.language-switch a[lang=ja]').click();
+  await expect(page.locator('[data-platform]')).toHaveValue('Android');
 });

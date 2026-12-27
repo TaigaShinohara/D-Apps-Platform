@@ -38,12 +38,12 @@ const featured = [...apps]
         </h1>
         <p>
           {ja
-            ? '写真を整理する。似合う色を探す。そんな日々の道具を集めました。'
-            : 'Find tools to organize photos, explore your colors and more.'}
+            ? '写真の整理から似合う色の診断まで。端末や入手方法で絞り込めます。'
+            : 'Organize photos or explore your colors. Browse by device or distribution method.'}
         </p>
         <div class="studio-actions">
           <a class="button" href={`/${lang}/apps/`}>
-            {ja ? 'アプリを探す' : 'Explore apps'}{' '}
+            {ja ? 'アプリを探す' : 'Explore apps'} ({apps.length}){' '}
             <span aria-hidden="true">→</span>
           </a>
           <a class="text-link" href={`/${lang}/projects/`}>
@@ -54,6 +54,7 @@ const featured = [...apps]
       </div>
 
       <div class="studio-gallery">
+        <h2>{ja ? 'おすすめのアプリ' : 'Featured apps'}</h2>
         {featured.map((app, index) => (
           <a
             class:list={['studio-tile', { 'studio-tile-editor': index === 0 }]}
@@ -71,29 +72,40 @@ const featured = [...apps]
                 app.iconFallback ? undefined : `/media/${app.id}-icon.png`
               }
             />
-            <span>
-              {app.name} <span aria-hidden="true">→</span>
-            </span>
+            <div class="tile-copy">
+              <strong>
+                {app.name} <span aria-hidden="true">→</span>
+              </strong>
+              <p>{app.summary[lang]}</p>
+              <small>
+                {[
+                  ...new Set(app.distributions.map((d) => d.platform)),
+                  app.price[lang],
+                ].join(' · ')}
+              </small>
+            </div>
           </a>
         ))}
       </div>
     </section>
-    <section id="apps" class="catalog wrap">
-      <div class="section-heading">
-        <h2>{ja ? '配布中のアプリ' : 'Available apps'}</h2>
-        <a class="text-link" href={`/${lang}/apps/`}>
-          {ja ? 'すべて見る' : 'View all'} ({apps.length}) →
-        </a>
-      </div>
-      <div class="app-grid">
-        {apps
-          .filter((app) => !featured.includes(app))
-          .slice(0, 3)
-          .map((app) => (
-            <AppCard app={app} lang={lang} />
-          ))}
-      </div>
-    </section>
+    {apps.length > featured.length && (
+      <section id="apps" class="catalog wrap">
+        <div class="section-heading">
+          <h2>{ja ? 'ほかの配布中アプリ' : 'More available apps'}</h2>
+          <a class="text-link" href={`/${lang}/apps/`}>
+            {ja ? 'すべてのアプリ' : 'All apps'} ({apps.length}) →
+          </a>
+        </div>
+        <div class="app-grid">
+          {apps
+            .filter((app) => !featured.includes(app))
+            .slice(0, 3)
+            .map((app) => (
+              <AppCard app={app} lang={lang} />
+            ))}
+        </div>
+      </section>
+    )}
     <ShowcaseSection
       id="projects"
       title={
