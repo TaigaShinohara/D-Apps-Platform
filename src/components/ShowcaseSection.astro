@@ -40,8 +40,14 @@ const ja = lang === 'ja';
           data-platforms={
             project ? item.platform?.split(' / ').join(',') : undefined
           }
-          data-status={project ? projectStatus(item, lang) : undefined}
-          data-search={item.detail[lang]}
+          data-status={project ? projectStatus(item, 'en') : undefined}
+          data-search={[
+            item.name,
+            ...Object.values(item.detail),
+            ...Object.values(item.summary),
+            project ? item.platform : '',
+            project ? projectStatus(item, lang) : '',
+          ].join(' ')}
           class="catalog-card"
           data-brand={brand}
           data-availability={inactive ? 'inactive' : undefined}

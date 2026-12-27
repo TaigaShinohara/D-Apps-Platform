@@ -97,7 +97,7 @@ async function verifyBuiltSite() {
       if (
         /<(?:iframe|form|input|textarea|style)\b|\s(?:on\w+|style)=|<script[^>]*>\s*[^\s<]/i.test(
           html.replace(
-            /<input type="search" id="catalog-search" autocomplete="off"\s*\/?>/g,
+            /<input type="search" id="catalog-search" autocomplete="off" maxlength="160"\s*\/?>/g,
             '',
           ),
         )

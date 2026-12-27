@@ -20,9 +20,6 @@ const ja = lang === 'ja';
 const hasDirectDownload = app.distributions.some(
   (item) => item.kind === 'direct',
 );
-const hasPreview = app.distributions.some(
-  (item) => item.kind === 'github-preview',
-);
 ---
 
 <Layout
@@ -40,8 +37,13 @@ const hasPreview = app.distributions.some(
       name={app.name}
       meta={[
         categories[app.category][lang],
-        ...new Set(app.distributions.map((item) => item.platform)),
-        ...(hasPreview ? [ja ? 'プレビュー版' : 'Preview'] : []),
+        ...new Set(
+          app.distributions.map((item) =>
+            item.kind === 'github-preview'
+              ? item.platform + (ja ? '（プレビュー版）' : ' (preview)')
+              : item.platform,
+          ),
+        ),
       ].join(' · ')}
       intro={app.tagline[lang]}
       lang={lang}
@@ -104,17 +106,6 @@ const hasPreview = app.distributions.some(
               : app.license}
           </p>
         </section>
-        <section class="detail-section">
-          <h2>{ja ? '入手前の注意点' : 'Before you install'}</h2>
-          <p>{app.limitations[lang]}</p>
-          {hasDirectDownload && (
-            <p>
-              {ja
-                ? '署名と公証は配布元を確認する手がかりであり、すべての不具合や危険がないことを保証するものではありません。'
-                : 'Signing and notarization help verify the publisher. They do not guarantee that software is free of every defect or risk.'}
-            </p>
-          )}
-        </section>
       </div>
       <aside
         id={app.distributions.length ? 'get-app' : 'app-info'}
@@ -152,8 +143,23 @@ const hasPreview = app.distributions.some(
           <h3>{ja ? '保存と通信' : 'Storage and connections'}</h3>
           <p>{app.privacy[lang]}</p>
         </section>
+        <section class="install-notice">
+          <h3>{ja ? '入手前の注意点' : 'Before you install'}</h3>
+          <p>{app.limitations[lang]}</p>
+          {hasDirectDownload && (
+            <p>
+              {ja
+                ? '署名と公証は配布元を確認する手がかりであり、すべての不具合や危険がないことを保証するものではありません。'
+                : 'Signing and notarization help verify the publisher. They do not guarantee that software is free of every defect or risk.'}
+            </p>
+          )}
+        </section>
         {app.distributions.map((item) => (
-          <div class="download-option">
+          <div
+            class="download-option"
+            data-devices={item.platform}
+            data-kind={item.kind}
+          >
             <DownloadLink app={app} item={item} lang={lang} />
             {item.kind === 'direct' && (
               <>
